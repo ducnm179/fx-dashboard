@@ -250,7 +250,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Xanh lá: đang lệch về phía căng hơn bình thường; đỏ: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất</p>
       <p class="read" id="pbRead"></p>
       <div class="scroll"><table class="pb" id="pb"></table></div>
-      <div class="legend"><span>Dịu hơn bình thường</span><canvas id="lg2" width="160" height="10"></canvas><span>Căng hơn bình thường</span><span>· thang màu bão hoà tại ±2,5σ</span></div>
+      <div class="legend"><span>Dịu hơn bình thường</span><canvas id="lg2" width="160" height="10"></canvas><span>Căng hơn bình thường</span><span>· thang màu bão hoà tại ±2.5σ</span></div>
     </section>
 
     <section class="panel">
@@ -272,7 +272,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     <section class="panel">
       <h2 class="rh">Chỉ báo căng thẳng chi tiết<div class="rule"></div></h2>
       <div class="grid2">
-        <div><div class="ctitle">1. Số phiên sát trần trong 20 phiên gần nhất</div><p class="unit">Phiên sát trần: liên ngân hàng cách trần dưới 0,3%. Vạch đứt: 10 phiên (một nửa thời gian)</p><div class="chart" id="s-ceil"></div></div>
+        <div><div class="ctitle">1. Số phiên sát trần trong 20 phiên gần nhất</div><p class="unit">Phiên sát trần: liên ngân hàng cách trần dưới 0.3%. Vạch đứt: 10 phiên (một nửa thời gian)</p><div class="chart" id="s-ceil"></div></div>
         <div><div class="ctitle">4. Độ dốc đường cong swap gap onshore</div><p class="unit">Điểm % = swap gap 6M − swap gap 1M. Âm: đường cong đảo dốc, kỳ hạn ngắn đắt hơn kỳ hạn dài</p><div class="chart" id="s-curve"></div></div>
         <div><div class="ctitle">5. VNIBOR qua đêm và các phiên tăng vọt</div><p class="unit">Chấm đỏ: phiên VNIBOR ON vượt trung vị 20 phiên trước hơn 150 bps</p><div class="chart" id="s-on"></div></div>
       </div>
@@ -323,7 +323,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     <section class="tiles" id="gTiles"></section>
     <section class="panel">
       <h2 class="rh">Chênh lệch vàng Việt Nam − vàng thế giới quy đổi<div class="rule"></div></h2>
-      <p class="unit">Vàng thế giới quy đổi = XAU (USD/oz) × 1,2057 × USD/VND tự do (mua), triệu đồng/lượng. Chênh lệch = vàng miếng Việt Nam − vàng thế giới quy đổi. Dải màu: trung bình ±1σ và ±2σ của 52 tuần gần nhất</p>
+      <p class="unit">Vàng thế giới quy đổi = XAU (USD/oz) × 1.2057 × USD/VND tự do (mua), triệu đồng/lượng. Chênh lệch = vàng miếng Việt Nam − vàng thế giới quy đổi. Dải màu: trung bình ±1σ và ±2σ của 52 tuần gần nhất</p>
       <p class="read" id="gRead"></p>
       <div class="grid2">
         <div><div class="ctitle">Chênh lệch, triệu đồng/lượng</div><div class="chart" id="g-prem"></div></div>
@@ -333,7 +333,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     <section class="panel">
       <div class="grid2">
         <div><h2 class="rh">Giá vàng Việt Nam và thế giới quy đổi<div class="rule"></div></h2><p class="unit">Triệu đồng/lượng</p><div class="chart" id="g-px"></div></div>
-        <div><h2 class="rh">Tỷ giá ngầm định qua vàng<div class="rule"></div></h2><p class="unit">VND/USD = giá vàng Việt Nam / (XAU × 1,2057): tỷ giá mà tại đó vàng trong nước ngang giá thế giới. So với USD tự do và liên ngân hàng</p><div class="chart" id="g-fx"></div></div>
+        <div><h2 class="rh">Tỷ giá ngầm định qua vàng<div class="rule"></div></h2><p class="unit">VND/USD = giá vàng Việt Nam / (XAU × 1.2057): tỷ giá mà tại đó vàng trong nước ngang giá thế giới. So với USD tự do và liên ngân hàng</p><div class="chart" id="g-fx"></div></div>
       </div>
     </section>
     <section class="panel">
@@ -359,7 +359,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     <p class="take" id="bkTake"></p>
     <section class="panel">
       <h2 class="rh">1. USD với rổ tiền tệ của Mỹ<div class="rule"></div></h2>
-      <p class="unit">Mốc so sánh là đầu khoảng thời gian đã chọn, chỉ số = 100 tại mốc. Tăng = USD mạnh lên. Rổ Broad tính lại theo tỷ trọng thương mại của Fed (2026) trên 20 đồng tiền có số liệu, phủ 96,9% tổng tỷ trọng</p>
+      <p class="unit">Mốc so sánh là đầu khoảng thời gian đã chọn, chỉ số = 100 tại mốc. Tăng = USD mạnh lên. Rổ Broad tính lại theo tỷ trọng thương mại của Fed (2026) trên 20 đồng tiền có số liệu, phủ 96.9% tổng tỷ trọng</p>
       <section class="tiles" id="bkTilesA"></section>
       <div class="grid2">
         <div><div class="ctitle">DXY và rổ Broad, cùng mốc 100</div><div class="chart" id="bk-a1"></div></div>
@@ -482,7 +482,7 @@ const DAY = 86400000;
 const TEN = [1, 3, 6];
 
 // ---------- formatting ----------
-const vn = (x, d = 0) => x == null || !isFinite(x) ? '—' : x.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
+const vn = (x, d = 0) => x == null || !isFinite(x) ? '—' : x.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
 const sg = (x, d = 2) => x == null || !isFinite(x) ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '±') + vn(Math.abs(x), d);
 const ymd = (t) => new Date(t).toISOString().slice(0, 10);
 const dmy = (t) => { const d = new Date(t); return `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`; };
@@ -1643,12 +1643,12 @@ function renderStress(st) {
   // reading
   const rd = document.getElementById('stRead'); rd.replaceChildren();
   const longest = (() => { const h = DER.head(); let best = 0, bs = null, be = null, cur = 0, cs = null; h.forEach((p, i) => { if (p[1] < 0.5) { if (!cur) cs = p[0]; cur++; if (cur > best) { best = cur; bs = cs; be = p[0]; } } else cur = 0; }); return {best, bs, be}; })();
-  if (longest.best) rd.append(`Chuỗi sát trần dài nhất trong dữ liệu (dư địa < 0,5%): `, el('b', null, `${longest.best} phiên`), ` từ ${dmy(longest.bs)} đến ${dmy(longest.be)}. `);
+  if (longest.best) rd.append(`Chuỗi sát trần dài nhất trong dữ liệu (dư địa < 0.5%): `, el('b', null, `${longest.best} phiên`), ` từ ${dmy(longest.bs)} đến ${dmy(longest.be)}. `);
   if (sp.length) rd.append(`VNIBOR ON có ${sp.length} phiên tăng vọt trong toàn bộ dữ liệu, gần nhất ${dmy(sp.at(-1).t)} (${vn(sp.at(-1).v, 2)}%). Các phiên tăng vọt hay dồn cụm (Tết, cuối tháng, cuối quý) nên một phiên đơn lẻ ít ý nghĩa; nhiều phiên liên tiếp ngoài các mốc đó mới đáng chú ý.`);
 }
 
 // ---------- gold ----------
-const OZ = 1.2057; // 1 lượng = 37,5 g = 1,2057 oz
+const OZ = 1.2057; // 1 lượng = 37.5 g = 1.2057 oz
 const GD = {
   world: (fxRole = 'free') => joinRoles(['xau', fxRole], (x, f) => x * OZ * f / 1e6),
   vn: () => { const s = R('xauvn'); return s ? s.pts.map((p) => [p[0], p[1] / 1000]) : []; },
@@ -1829,7 +1829,7 @@ function renderBasket() {
   const cb = ksB.map((k) => ({c: k, v: wwB[k] * Math.log(perVND(k, L) / perVND(k, b)) * 100})).sort((x, y) => y.v - x.v);
   bkBars(document.getElementById('bk-b3'), cb.map((d) => ({label: d.c + ' · ' + BK_NAME[d.c], v: d.v})), {fmt: (x) => sg(x, 2)});
   document.getElementById('bkTW').innerHTML = ksB.map((k) => `<tr><td>${k} · ${BK_NAME[k]}</td><td>${vn(wwB[k] * 100, 1)}%</td></tr>`).join('') +
-    `<tr><td colspan="2" style="color:var(--muted);font-size:12px;padding-top:6px;white-space:normal;max-width:360px">${WS === 'trade' ? 'Tạm tính theo tổng kim ngạch xuất nhập khẩu của Việt Nam với từng đối tác (EU gộp vào EUR). Sẽ chốt lại bằng số Hải quan năm gần nhất.' : 'Mỗi đồng 12,5%. Dùng để xem kết quả nhạy thế nào với cách chọn tỷ trọng.'}</td></tr>`;
+    `<tr><td colspan="2" style="color:var(--muted);font-size:12px;padding-top:6px;white-space:normal;max-width:360px">${WS === 'trade' ? 'Tạm tính theo tổng kim ngạch xuất nhập khẩu của Việt Nam với từng đối tác (EU gộp vào EUR). Sẽ chốt lại bằng số Hải quan năm gần nhất.' : 'Mỗi đồng 12.5%. Dùng để xem kết quả nhạy thế nào với cách chọn tỷ trọng.'}</td></tr>`;
   const rB = document.getElementById('bkReadB'); rB.replaceChildren();
   const vuL = vu.at(-1)[1] - 100;
   rB.append(el('b', null, 'Đọc: '), `${RL}, VND `, upDown(vuL), ' so với USD và ', upDown(neer.last - 100), ' so với rổ NHNN xấp xỉ. ');
@@ -1885,7 +1885,7 @@ function pressureRows() {
     {name: 'Chênh lệch giá tự do − LNH', note: 'dương = USD ngoài hệ thống đắt hơn', pts: DER.freePct(), sign: 1, fmt: (v) => sg(v, 2) + '%'},
     {name: 'Basis swap 1M', note: 'dương = thiếu USD trong nước', pts: DER.basis(1), sign: 1, fmt: (v) => sg(v, 2) + ' điểm %'},
     {name: 'Spread swap gap NDF − onshore 3M', note: 'dương = nước ngoài lo mất giá hơn', pts: DER.gap(3), sign: 1, fmt: (v) => sg(v, 2) + ' điểm %'},
-    {name: 'Số phiên sát trần (20 phiên)', note: 'dư địa tới trần dưới 0,3%', pts: SD.ceilCount(), sign: 1, fmt: (v) => vn(v, 0) + ' phiên'},
+    {name: 'Số phiên sát trần (20 phiên)', note: 'dư địa tới trần dưới 0.3%', pts: SD.ceilCount(), sign: 1, fmt: (v) => vn(v, 0) + ' phiên'},
     {name: 'Carry VND − USD 1M', note: 'đổi dấu: carry càng thấp càng đỏ', pts: SD.carry('1'), sign: -1, fmt: (v) => sg(v, 2) + ' điểm %'},
     {name: 'VNIBOR ON so với trung vị 20 phiên', note: 'dương = lãi suất qua đêm bị đẩy lên', pts: SD.onExcess(), sign: 1, fmt: (v) => sg(v * 100, 0) + ' bps'},
     {name: 'Chênh lệch vàng VN − thế giới', note: 'quy đổi theo USD tự do; dương = cầu vàng/USD phi chính thức', pts: GD.premPct(), sign: 1, fmt: (v) => sg(v, 1) + '%'},
@@ -1970,7 +1970,7 @@ function renderSwap() {
     const yr = bT.filter((p) => p[0] > bT.at(-1)[0] - 364 * DAY).map((p) => p[1]);
     ir.append(`Ngày ${dmy(imp.at(-1)[0])}: lãi suất VND hàm ý ${T}M `, el('b', null, vn(imp.at(-1)[1], 2) + '%'), ` so với VNIBOR ${T}M `, el('b', null, vn(vnT.pts.at(-1)[1], 2) + '%'), ', basis ', el('b', null, sg(b, 2) + ' điểm %'));
     if (b4) ir.append(` (4 tuần trước ${sg(b4[1], 2)})`);
-    if (Math.abs(b) < 0.5) ir.append('. Basis đang trong vùng ±0,5 điểm %: dấu chưa đáng tin vì chỉ cần đổi nguồn lãi suất USD là có thể đảo dấu (kiểm định: đảo dấu ở 7% số phiên)');
+    if (Math.abs(b) < 0.5) ir.append('. Basis đang trong vùng ±0.5 điểm %: dấu chưa đáng tin vì chỉ cần đổi nguồn lãi suất USD là có thể đảo dấu (kiểm định: đảo dấu ở 7% số phiên)');
     ir.append(`. Khoảng 52 tuần: ${sg(d3.min(yr), 2)} đến ${sg(d3.max(yr), 2)}. ` + (b < 0 ? 'Basis âm: điểm swap thấp hơn mức chênh lãi suất VND–USD, tức trong nước đang thừa USD hoặc thiếu VND.' : 'Basis dương: điểm swap cao hơn mức chênh lãi suất, tức cầu mua USD kỳ hạn mạnh hoặc thiếu USD trong nước.'));
   }
   // NDF
