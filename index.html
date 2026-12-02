@@ -102,6 +102,9 @@ table.pb{border-collapse:separate;border-spacing:2px;width:100%;min-width:820px;
 .pb td.na{color:var(--muted)}
 .pb td.val{text-align:right;padding-right:8px;color:var(--ink);font-weight:700;white-space:nowrap}
 .pb tr.comp th.y{color:var(--red)}
+.pb td.fxc{padding:0;background:transparent}
+.pb td.fxc svg{display:block;overflow:visible}
+.pb tr.fxsep td{padding:0;height:8px;border-bottom:1px solid var(--line)}
 .hmbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
 .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .legend canvas{width:160px;height:10px}
@@ -247,7 +250,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
 
     <section class="panel">
       <h2 class="rh">Bản đồ hiện trạng theo tuần<div class="rule"></div></h2>
-      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Xanh lá: đang lệch về phía căng hơn bình thường; đỏ: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất</p>
+      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Xanh lá: đang lệch về phía căng hơn bình thường; đỏ: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất. Hai dòng trên cùng là USD/VND liên ngân hàng phiên cuối tuần và mức thay đổi trong tuần (đồng), để đối chiếu với các chỉ báo; rê chuột lên chấm để xem giá từng tuần</p>
       <p class="read" id="pbRead"></p>
       <div class="scroll"><table class="pb" id="pb"></table></div>
       <div class="legend"><span>Dịu hơn bình thường</span><canvas id="lg2" width="160" height="10"></canvas><span>Căng hơn bình thường</span><span>· thang màu bão hoà tại ±2.5σ</span></div>
@@ -1912,6 +1915,46 @@ function renderPressure() {
   };
   rows.forEach((r, i) => { const last = r.pts.at(-1); addRow(r.name, r.note, weeks.map((w) => zs[i].get(w)?.z ?? null), last ? r.fmt(last[1]) : 'chưa có'); });
   tbl.append(tbody);
+  // USD/VND theo tuần, thẳng hàng với các cột z-score
+  const Lw = R('lnh');
+  if (Lw && weeks.length) {
+    const wk = new Map(weekly(Lw.pts).map((p) => [wkKey(p[0]), p]));
+    const keys = Array.from(wk.keys()).sort((a, b) => a - b);
+    const prevOf = (w) => { let k = null; for (const x of keys) { if (x < w) k = x; else break; } return k == null ? null : wk.get(k); };
+    const close = weeks.map((w) => wk.get(w) ?? null);
+    const chg = weeks.map((w, i) => { const p = prevOf(w); return close[i] && p ? close[i][1] - p[1] : null; });
+    const trC = el('tr'), thC = el('th', 'y', 'USD/VND liên ngân hàng'); thC.append(el('small', null, 'giá đóng cửa phiên cuối tuần')); trC.append(thC);
+    const cell = el('td', 'fxc'); cell.colSpan = weeks.length; trC.append(cell);
+    trC.append(el('td', 'val', close.at(-1) ? vn(close.at(-1)[1], 0) : '—'));
+    const trD = el('tr'), thD = el('th', 'y', 'Thay đổi trong tuần'); thD.append(el('small', null, 'đồng; dương = USD tăng giá')); trD.append(thD);
+    const mx = Math.max(1, ...chg.filter((v) => v != null).map(Math.abs));
+    chg.forEach((v, i) => {
+      if (v == null) { trD.append(el('td', 'na', '·')); return; }
+      const td = el('td', i === chg.length - 1 ? 'last' : '', sg(v, 0)), a = Math.abs(v) / mx;
+      td.style.background = `rgba(${css(v < 0 ? '--heatNeg' : '--heatPos')},${(0.08 + 0.8 * a).toFixed(3)})`; td.style.color = a > 0.65 ? '#fff' : 'var(--cellInk)';
+      trD.append(td);
+    });
+    trD.append(el('td', 'val', chg.at(-1) != null ? sg(chg.at(-1), 0) + ' đ' : '—'));
+    const sep = el('tr', 'fxsep'); const sc = el('td'); sc.colSpan = weeks.length + 2; sep.append(sc);
+    tbody.prepend(trC, trD, sep);
+    const base = cell.getBoundingClientRect(), H = 78, top = 16, bot = 10;
+    const xs = weeks.map((_, i) => { const r = hr.children[i + 1].getBoundingClientRect(); return r.left + r.width / 2 - base.left; });
+    const vals = close.map((p) => p?.[1]).filter((v) => v != null);
+    if (vals.length > 1 && base.width > 0) {
+      const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.08 || 10;
+      const y = d3.scaleLinear([lo - pad, hi + pad], [H - bot, top]);
+      const svg = d3.select(cell).append('svg').attr('width', base.width).attr('height', H).attr('viewBox', `0 0 ${base.width} ${H}`);
+      const P = close.map((p, i) => p ? [xs[i], y(p[1]), p, chg[i]] : null).filter(Boolean);
+      svg.append('path').attr('d', d3.line()(P.map((q) => [q[0], q[1]]))).style('fill', 'none').style('stroke', 'var(--navy)').style('stroke-width', 2);
+      const iMax = P.reduce((a, q, k) => (q[2][1] > P[a][2][1] ? k : a), 0), iMin = P.reduce((a, q, k) => (q[2][1] < P[a][2][1] ? k : a), 0);
+      P.forEach((q, k) => {
+        const lastK = k === P.length - 1;
+        const c = svg.append('circle').attr('cx', q[0]).attr('cy', q[1]).attr('r', lastK ? 4 : 3).style('fill', lastK ? 'var(--red)' : 'var(--navy)').style('stroke', 'var(--panel)').style('stroke-width', 1);
+        c.append('title').text(`${dmy(q[2][0])}: ${vn(q[2][1], 0)}${q[3] != null ? ' (' + sg(q[3], 0) + ' đ)' : ''}`);
+        if (lastK || k === iMax || k === iMin || k === 0) svg.append('text').attr('x', q[0]).attr('y', k === iMin && !lastK ? q[1] + 14 : q[1] - 7).attr('text-anchor', 'middle').style('font-size', '10.5px').style('font-weight', 700).style('fill', lastK ? 'var(--red)' : 'var(--ink)').style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).text(vn(q[2][1], 0));
+      });
+    }
+  }
   const c = document.getElementById('lg2').getContext('2d');
   for (let i = 0; i < 160; i++) { c.fillStyle = color((i / 159) * 5 - 2.5); c.fillRect(i, 0, 1, 10); }
   const read = document.getElementById('pbRead'); read.replaceChildren();
