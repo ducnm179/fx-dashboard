@@ -10,17 +10,17 @@
 :root{
   --bg:#ffffff;--panel:#F7F7F7;--ink:#061822;--body:#262626;--muted:#767676;--line:#E1E4E8;
   --red:#ED1C24;--navy:#364D6D;--navyL:#7B93B0;--s3:#A9B6C6;--s4:#C9A9AB;--s5:#8C8C8C;--s6:#B9161C;
-  --heatNeg:54,77,109;--heatPos:237,28,36;--cellInk:#061822;--ok:#2E7D4F;--warn:#B26B00;
+  --heatNeg:237,28,36;--heatPos:27,122,62;--pos:#1B7A3E;--cellInk:#061822;--ok:#2E7D4F;--warn:#B26B00;
   --font:Arial,"Helvetica Neue",Helvetica,sans-serif;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E141B;--panel:#17202A;--ink:#EEF1F4;--body:#D5DAE0;--muted:#98A2AE;--line:#2A3542;
   --red:#FF3B42;--navy:#8FA9CC;--navyL:#5B7596;--s3:#4A5A6E;--s4:#8A6266;--s5:#6E747C;--s6:#FF8A8F;
-  --heatNeg:120,155,205;--heatPos:255,59,66;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}}
+  --heatNeg:255,59,66;--heatPos:76,194,126;--pos:#4CC27E;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E141B;--panel:#17202A;--ink:#EEF1F4;--body:#D5DAE0;--muted:#98A2AE;--line:#2A3542;
   --red:#FF3B42;--navy:#8FA9CC;--navyL:#5B7596;--s3:#4A5A6E;--s4:#8A6266;--s5:#6E747C;--s6:#FF8A8F;
-  --heatNeg:120,155,205;--heatPos:255,59,66;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}
+  --heatNeg:255,59,66;--heatPos:76,194,126;--pos:#4CC27E;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--body);font-family:var(--font);font-size:14px}
@@ -247,7 +247,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
 
     <section class="panel">
       <h2 class="rh">Bản đồ hiện trạng theo tuần<div class="rule"></div></h2>
-      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Đỏ: đang lệch về phía căng hơn bình thường; xanh: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất</p>
+      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Xanh lá: đang lệch về phía căng hơn bình thường; đỏ: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất</p>
       <p class="read" id="pbRead"></p>
       <div class="scroll"><table class="pb" id="pb"></table></div>
       <div class="legend"><span>Dịu hơn bình thường</span><canvas id="lg2" width="160" height="10"></canvas><span>Căng hơn bình thường</span><span>· thang màu bão hoà tại ±2,5σ</span></div>
@@ -396,7 +396,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="unit">Dương = VND tăng giá so với đồng tiền đối thủ, tức hàng Việt Nam đắt lên tương đối. Rổ đối thủ dùng tỷ trọng bằng nhau cho 10 đồng</p>
       <section class="tiles" id="bkTilesC"></section>
       <div class="grid2">
-        <div><div class="ctitle" id="bk-c1t">VND so với từng đồng tiền đối thủ</div><p class="unit">Đỏ = VND tăng giá (bất lợi cho xuất khẩu), xanh = VND mất giá</p><div class="chart" id="bk-c1"></div></div>
+        <div><div class="ctitle" id="bk-c1t">VND so với từng đồng tiền đối thủ</div><p class="unit">Xanh lá = VND tăng giá (bất lợi cho xuất khẩu), đỏ = VND mất giá</p><div class="chart" id="bk-c1"></div></div>
         <div><div class="ctitle">Giá trị VND: rổ đối thủ, rổ NHNN và USD</div><div class="chart" id="bk-c2"></div></div>
       </div>
       <p class="read" id="bkReadC"></p>
@@ -441,7 +441,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="read" id="cvRead"></p>
       <div class="grid2">
         <div><div class="ctitle">1. Lượng USD dư của hệ thống và tỷ giá</div><p class="unit">Cột: huy động USD − tín dụng USD, tỷ USD (trục trái). Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
-        <div><div class="ctitle" id="cv2t">2. Lượng USD dư thay đổi vì đâu</div><p class="unit">Tỷ USD. Xanh: làm tăng lượng USD dư, đỏ: làm giảm. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
+        <div><div class="ctitle" id="cv2t">2. Lượng USD dư thay đổi vì đâu</div><p class="unit">Tỷ USD. Xanh lá: làm tăng lượng USD dư, đỏ: làm giảm. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
         <div><div class="ctitle">3. Tỷ trọng USD trong tín dụng tăng thêm</div><p class="unit">Cột: (tín dụng USD tăng thêm) / (tín dụng tổng tăng thêm) từ đầu năm, %. Đường: tỷ trọng USD trong dư nợ, %</p><div class="chart" id="cv3"></div></div>
         <div><div class="ctitle">4. Đô la hoá tín dụng so với huy động</div><p class="unit">%: USD (quy đổi) / tổng. Khoảng cách giữa hai đường là phần đệm USD của hệ thống</p><div class="chart" id="cv4"></div></div>
       </div>
@@ -1358,7 +1358,7 @@ function waterfall(host, steps, opts) { // steps: [{name, v, total?}]
   g.append('line').attr('x1', 8).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--muted)');
   bars.forEach((d, i) => {
     const bw = Math.min(x.bandwidth(), 46), xx = x(d.name) + (x.bandwidth() - bw) / 2;
-    const col = d.total ? pal[1] : d.v >= 0 ? css('--navyL') : pal[0];
+    const col = d.total ? pal[1] : d.v >= 0 ? css('--pos') : css('--red');
     g.append('rect').attr('x', xx).attr('width', bw).attr('y', y(Math.max(d.a, d.b))).attr('height', Math.max(1, Math.abs(y(d.a) - y(d.b)))).attr('rx', 2).style('fill', col);
     if (i < bars.length - 1) g.append('line').attr('x1', xx + bw).attr('x2', x(bars[i + 1].name) + (x.bandwidth() - bw) / 2).attr('y1', y(d.b)).attr('y2', y(d.b)).style('stroke', 'var(--muted)').style('stroke-dasharray', '2 2');
     g.append('text').attr('x', xx + bw / 2).attr('y', y(Math.max(d.a, d.b)) - 4).attr('text-anchor', 'middle').style('font-size', '11px').style('font-weight', 700).style('fill', 'var(--ink)').text(d.total ? vn(d.v, 1) : sg(d.v, 1));
@@ -1858,7 +1858,7 @@ function bkBars(host, items, opt) {
     const y = 4 + k * bh;
     svg.append('text').attr('x', ml - 8).attr('y', y + bh / 2 + 4).attr('text-anchor', 'end').style('font-size', '12px').style('font-weight', d.hl ? 700 : 400).style('fill', d.hl ? 'var(--red)' : 'var(--ink)').text(d.label);
     const x0 = x(Math.min(0, d.v)), x1 = x(Math.max(0, d.v));
-    svg.append('rect').attr('x', x0).attr('y', y + 4).attr('width', Math.max(1, x1 - x0)).attr('height', bh - 8).attr('rx', 1).style('fill', d.v > 0 ? 'var(--red)' : 'var(--navy)');
+    svg.append('rect').attr('x', x0).attr('y', y + 4).attr('width', Math.max(1, x1 - x0)).attr('height', bh - 8).attr('rx', 1).style('fill', d.v > 0 ? 'var(--pos)' : 'var(--red)');
     svg.append('text').attr('x', d.v >= 0 ? x1 + 4 : x0 - 4).attr('y', y + bh / 2 + 4).attr('text-anchor', d.v >= 0 ? 'start' : 'end').style('font-size', '11.5px').style('font-variant-numeric', 'tabular-nums').style('fill', 'var(--ink)').text(opt.fmt(d.v));
   });
   svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--muted)');
