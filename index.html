@@ -461,10 +461,10 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       </div>
       <p class="read" id="ffRead"></p>
       <div class="chart" id="ffChart"></div>
-      <details class="note" style="font-size:12.5px;line-height:1.6;max-width:900px"><summary style="cursor:pointer;color:var(--ink);font-weight:700">Đọc cung cầu ngoại tệ từ hai dòng này</summary>
-        <p style="margin:6px 0 0">Tín dụng USD tăng: doanh nghiệp vay USD để trả tiền nhập khẩu thay vì mua USD, hoặc bán USD vay được lấy VND. Cả hai đều làm giảm cầu (tăng cung) USD giao ngay hôm nay, đổi lại tạo cầu USD vào ngày trả nợ.</p>
-        <p style="margin:6px 0 0">Huy động USD tăng: USD nằm lại trong ngân hàng thay vì được bán ra, tức cung USD trên thị trường ít đi. Huy động USD giảm là dấu hiệu USD đang được rút ra để bán hoặc thanh toán.</p>
-        <p style="margin:6px 0 0">Khi tín dụng USD tăng nhanh hơn huy động USD (lượng USD dư giảm), phần chênh ngân hàng phải tự tài trợ bằng trạng thái ngoại tệ, vay nước ngoài hoặc swap (mua USD giao ngay, bán kỳ hạn). Áp lực vì vậy dồn sang thị trường liên ngân hàng: cầu USD giao ngay của ngân hàng tăng và điểm swap bị đẩy lên. Theo dõi cùng basis swap 1M ở trang Áp lực tỷ giá.</p>
+      <details class="note" open style="font-size:12.5px;line-height:1.6;max-width:900px"><summary style="cursor:pointer;color:var(--ink);font-weight:700">Đọc cung cầu ngoại tệ từ hai dòng này</summary>
+        <p style="margin:6px 0 0"><b>Huy động USD tăng:</b> doanh nghiệp, cá nhân găm giữ ngoại tệ, hoặc doanh nghiệp có nguồn USD từ xuất khẩu nhưng không bán mà gửi có kỳ hạn. Lượng USD này không chảy ra thị trường thành luồng bán USD cho ngân hàng (FX inflow), nên không hỗ trợ tỷ giá đi xuống. Huy động USD giảm thì ngược lại: USD được rút ra, có thể bán cho ngân hàng hoặc dùng để thanh toán.</p>
+        <p style="margin:6px 0 0"><b>Tín dụng USD tăng:</b> doanh nghiệp vay USD để thanh toán nhập khẩu cho các đơn hàng xuất khẩu thay vì mua USD từ ngân hàng, hoặc bán USD vay được lấy VND để phục vụ sản xuất kinh doanh cho phương án xuất khẩu. Cả hai giúp tỷ giá giảm hoặc ổn định trong ngắn hạn. Nhưng theo quy định của NHNN, khách hàng vay USD phải chứng minh có nguồn thu USD từ xuất khẩu trong tương lai để trả nợ. Vì vậy khi khoản vay đáo hạn, USD từ xuất khẩu được dùng để trả nợ thay vì bán ra, và thị trường thiếu đi đúng phần FX inflow đó.</p>
+        <p style="margin:6px 0 0"><b>Tóm lại:</b> huy động USD tăng là inflow bị giữ lại hôm nay; tín dụng USD tăng là inflow được dùng trước, đổi bằng inflow ít hơn trong tương lai. Hai dòng cùng tăng mạnh nghĩa là nguồn cung USD hiện tại không đi qua thị trường, còn nguồn cung tương lai đã bị trừ trước.</p>
       </details>
       <div class="scroll"><table class="ff" id="ffTbl"></table></div>
     </section>
@@ -1659,8 +1659,16 @@ function renderFxFlows() {
   const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', lượng USD dư ', el('b', null, sg(d - c, 1)), ' tỷ USD']; };
   rd.append(...bit(`${nRecent} ${mode === 'w' ? 'tuần' : 'tháng'} gần nhất (${dmy(rec[0].from)} → ${dmy(rec.at(-1).t)})`, rec), '. ');
   if (ytd.length) rd.append(...bit(`Từ đầu năm ${yNow} (${dmy(ytd[0].from)} → ${dmy(cuA.at(-1)[0])})`, ytd), '. ');
+  if (ytd.length) {
+    const c = ytd[0].dc, d = ytd[0].dd;
+    rd.append(el('br'), el('b', null, 'Hàm ý từ đầu năm: '),
+      c >= 0 ? `khoảng ${vn(c, 1)} tỷ USD nhu cầu USD đã được đáp ứng bằng vay thay vì mua từ ngân hàng (đỡ tỷ giá hôm nay), đổi lại ${vn(c, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ dùng để trả nợ thay vì bán ra. ` : `tín dụng USD giảm ${vn(-c, 1)} tỷ USD, tức nguồn thu USD đã được dùng trả nợ thay vì bán ra. `,
+      d >= 0 ? `Huy động USD tăng ${vn(d, 1)} tỷ USD: lượng USD này được giữ lại trong ngân hàng, không thành inflow.` : `Huy động USD giảm ${vn(-d, 1)} tỷ USD: USD được rút ra, một phần có thể đã bán cho ngân hàng.`);
+  }
   const lastN = all.at(-1);
-  rd.append(lastN.dn < 0 ? `Kỳ gần nhất lượng USD dư giảm ${vn(-lastN.dn, 2)} tỷ USD: tín dụng USD hút nhiều hơn phần huy động USD bổ sung, ngân hàng phải tự tài trợ phần chênh.` : `Kỳ gần nhất lượng USD dư tăng ${vn(lastN.dn, 2)} tỷ USD: USD nạp vào hệ thống nhiều hơn phần cho vay ra.`);
+  rd.append(el('br'), el('b', null, `Kỳ gần nhất (${dShort(lastN.from)} → ${dShort(lastN.t)}): `),
+    lastN.dd >= 0 ? `huy động USD +${vn(lastN.dd, 2)} tỷ USD được giữ lại, không bán ra; ` : `huy động USD −${vn(-lastN.dd, 2)} tỷ USD được rút ra (có thể bán cho ngân hàng hoặc thanh toán); `,
+    lastN.dc >= 0 ? `tín dụng USD +${vn(lastN.dc, 2)} tỷ USD đỡ cầu USD hiện tại nhưng trừ trước inflow tương lai.` : `tín dụng USD −${vn(-lastN.dc, 2)} tỷ USD: nguồn thu USD dùng để trả nợ thay vì bán ra.`);
   // ---- table (mới nhất trên cùng) ----
   const thead = el('thead'), hr = el('tr');
   [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'Δ lượng USD dư', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
