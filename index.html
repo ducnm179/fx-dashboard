@@ -58,6 +58,17 @@ button,select,input{font:inherit;color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--red);color:#fff}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.scroll table th:first-child,.scroll table td:first-child{position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+.scroll table tr.fxsep td:first-child{position:static;box-shadow:none}
+table.ff{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums;font-size:12.5px}
+.ff th{color:var(--ink);padding:6px 8px;border-bottom:2px solid var(--red);text-align:right;white-space:nowrap;font-weight:700}
+.ff th:first-child,.ff td:first-child{text-align:left}
+.ff td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.ff td:first-child{font-weight:700;color:var(--ink)}
+.ff td.net{font-weight:700;color:var(--cellInk)}
+.ff tr.est td{color:var(--muted)} .ff tr.est td:first-child{color:var(--muted);font-weight:400}
+.ff tr.tot td{border-top:2px solid var(--ink);font-weight:700;color:var(--ink)}
+.ff td.nt{font-size:11.5px;color:var(--muted);text-align:left}
 .seg button{padding:5px 11px;border:1px solid var(--line);background:var(--panel);border-radius:3px;cursor:pointer;font-size:12.5px}
 .seg button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
 .seg .lbl{font-size:12.5px;color:var(--muted);margin-right:4px}
@@ -437,6 +448,25 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="unit">Đơn vị: tỷ USD = số dư quy đổi / tỷ giá USD/VND liên ngân hàng cùng ngày (giả định, nguồn có thể quy đổi theo tỷ giá khác). Bỏ tác động tỷ giá khỏi tăng trưởng USD</p>
       <div class="chart" id="crUsd"></div>
       <p class="read" id="crUsdRead"></p>
+    </section>
+    <section class="panel">
+      <h2 class="rh">Dòng USD từ tín dụng và huy động ngoại tệ<div class="rule"></div></h2>
+      <div class="bar">
+        <p class="unit" style="max-width:820px">Tỷ USD, thay đổi số dư trong từng kỳ, đã quy về USD theo tỷ giá liên ngân hàng cùng ngày nên không còn tác động tỷ giá. Mỗi kỳ lấy số dư thực gần cuối kỳ nhất; kỳ không có số liệu được nội suy tuyến tính giữa hai kỳ liền kề và tô nhạt. "Lượng USD dư" = huy động USD − tín dụng USD</p>
+        <div class="seg" id="ffMode" role="group" aria-label="Tần suất">
+          <span class="lbl">Tần suất</span>
+          <button id="ff-w" data-m="w">Theo tuần</button>
+          <button id="ff-m" data-m="m">Theo tháng</button>
+        </div>
+      </div>
+      <p class="read" id="ffRead"></p>
+      <div class="chart" id="ffChart"></div>
+      <details class="note" style="font-size:12.5px;line-height:1.6;max-width:900px"><summary style="cursor:pointer;color:var(--ink);font-weight:700">Đọc cung cầu ngoại tệ từ hai dòng này</summary>
+        <p style="margin:6px 0 0">Tín dụng USD tăng: doanh nghiệp vay USD để trả tiền nhập khẩu thay vì mua USD, hoặc bán USD vay được lấy VND. Cả hai đều làm giảm cầu (tăng cung) USD giao ngay hôm nay, đổi lại tạo cầu USD vào ngày trả nợ.</p>
+        <p style="margin:6px 0 0">Huy động USD tăng: USD nằm lại trong ngân hàng thay vì được bán ra, tức cung USD trên thị trường ít đi. Huy động USD giảm là dấu hiệu USD đang được rút ra để bán hoặc thanh toán.</p>
+        <p style="margin:6px 0 0">Khi tín dụng USD tăng nhanh hơn huy động USD (lượng USD dư giảm), phần chênh ngân hàng phải tự tài trợ bằng trạng thái ngoại tệ, vay nước ngoài hoặc swap (mua USD giao ngay, bán kỳ hạn). Áp lực vì vậy dồn sang thị trường liên ngân hàng: cầu USD giao ngay của ngân hàng tăng và điểm swap bị đẩy lên. Theo dõi cùng basis swap 1M ở trang Áp lực tỷ giá.</p>
+      </details>
+      <div class="scroll"><table class="ff" id="ffTbl"></table></div>
     </section>
     <section class="panel">
       <h2 class="rh">Chuyển đổi USD – VND qua hệ thống ngân hàng<div class="rule"></div></h2>
@@ -1549,6 +1579,104 @@ function renderCredit() {
   const tb = el('tbody');
   rowsDef.forEach(([n, pts, f]) => { const m = new Map(pts); const tr = el('tr'); tr.append(el('td', null, n)); dts.forEach((t) => tr.append(el('td', null, m.has(t) ? f(m.get(t)) : '—'))); tb.append(tr); });
   tbl.append(tb);
+  requestAnimationFrame(() => { const sc = tbl.parentElement; sc.scrollLeft = sc.scrollWidth; });
+  renderFxFlows();
+}
+
+
+// ---------- dòng USD từ tín dụng / huy động ngoại tệ ----------
+function fxFlows(mode) {
+  const cu = mBal('credU', toUSD), du = mBal('depU', toUSD);
+  const md = new Map(du);
+  const obs = cu.filter((p) => md.has(p[0])).map((p) => [p[0], p[1], md.get(p[0])]).sort((a, b) => a[0] - b[0]);
+  if (obs.length < 2) return [];
+  const key = mode === 'w' ? wkKey : (t) => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+  const endOf = mode === 'w' ? (k) => (k * 7 + 1) * DAY : (k) => Date.UTC(Math.floor(k / 12), (k % 12) + 1, 0);
+  const byK = new Map(); for (const o of obs) byK.set(key(o[0]), o);
+  const interp = (t) => { const i = obs.findIndex((o) => o[0] >= t); if (i <= 0) return null; const a = obs[i - 1], b = obs[i], f = (t - a[0]) / (b[0] - a[0]); return [t, a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
+  const lv = [];
+  for (let k = key(obs[0][0]); k <= key(obs.at(-1)[0]); k++) {
+    let v = byK.get(k), est = false;
+    if (!v) { v = interp(endOf(k)); est = true; }
+    if (v) lv.push({k, t: v[0], c: v[1], d: v[2], est, end: endOf(k)});
+  }
+  return lv.slice(1).map((p, i) => {
+    const q = lv[i], dc = p.c - q.c, dd = p.d - q.d;
+    const lab = mode === 'w' ? dShort(p.end).slice(0, 5) : `${String(new Date(p.end).getUTCMonth() + 1).padStart(2, '0')}/${String(new Date(p.end).getUTCFullYear()).slice(2)}`;
+    const partial = mode === 'm' && i === lv.length - 2 && p.end - p.t > 5 * DAY;
+    return {...p, lab, dc, dd, dn: dd - dc, est: p.est || q.est, from: q.t, partial};
+  });
+}
+function renderFxFlows() {
+  const lastOf = (a) => a.at(-1)[1];
+  const mode = S.ffMode === 'm' ? 'm' : 'w';
+  document.querySelectorAll('#ffMode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+  const all = fxFlows(mode), host = document.getElementById('ffChart'), tbl = document.getElementById('ffTbl'), rd = document.getElementById('ffRead');
+  host.replaceChildren(); tbl.replaceChildren(); rd.replaceChildren();
+  if (!all.length) return noData(host, 'Cần số dư tín dụng và huy động USD (quy đổi) cùng ngày, ít nhất hai kỳ.');
+  const F = mode === 'w' ? all.slice(-26) : all;
+  // ---- chart ----
+  const W = Math.max(300, host.clientWidth || 700), H = 300, ml = 44, mr = 10, mt = 30, mb = 36;
+  const svg = d3.select(host).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const vals = F.flatMap((p) => [p.dc, p.dd, p.dn]);
+  const y = d3.scaleLinear([Math.min(0, d3.min(vals)), Math.max(0, d3.max(vals))], [H - mb, mt]).nice();
+  const x0 = d3.scaleBand(F.map((p) => p.lab), [ml, W - mr]).paddingInner(0.22).paddingOuter(0.05);
+  const bw = Math.max(2, Math.min(18, x0.bandwidth() / 2 - 1));
+  const g = svg.append('g');
+  y.ticks(5).forEach((t) => {
+    g.append('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y(t)).attr('y2', y(t)).style('stroke', t === 0 ? 'var(--muted)' : 'var(--line)');
+    g.append('text').attr('x', ml - 6).attr('y', y(t) + 4).attr('text-anchor', 'end').style('font-size', '11px').style('fill', 'var(--muted)').text(vn(t, Math.abs(t) < 1 && t !== 0 ? 1 : 0));
+  });
+  const colC = css('--warn'), colD = css('--navy');
+  const step = Math.ceil(F.length / Math.max(4, Math.floor((W - ml - mr) / 52)));
+  F.forEach((p, i) => {
+    const cx = x0(p.lab) + x0.bandwidth() / 2, op = p.est ? 0.4 : 1;
+    const gg = g.append('g');
+    gg.append('title').text(`${mode === 'w' ? 'Tuần kết thúc ' + dmy(p.end) : 'Tháng ' + p.lab}${p.est ? ' (có nội suy)' : ''}${p.partial ? ' (đến ' + dmy(p.t) + ')' : ''}\nSố dư so sánh: ${dmy(p.from)} → ${dmy(p.t)}\nTín dụng USD: ${sg(p.dc, 2)} tỷ USD\nHuy động USD: ${sg(p.dd, 2)} tỷ USD\nLượng USD dư: ${sg(p.dn, 2)} tỷ USD`);
+    [[p.dc, colC, cx - bw - 1], [p.dd, colD, cx + 1]].forEach(([v, c, xx]) => gg.append('rect').attr('x', xx).attr('width', bw).attr('y', Math.min(y(v), y(0))).attr('height', Math.max(1, Math.abs(y(v) - y(0)))).attr('rx', 1.5).style('fill', c).style('opacity', op));
+    gg.append('rect').attr('x', x0(p.lab)).attr('width', x0.bandwidth()).attr('y', mt).attr('height', H - mt - mb).style('fill', 'transparent');
+    if (i === F.length - 1 || (F.length - 1 - i) % step === 0) g.append('text').attr('x', cx).attr('y', H - mb + 16).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', i === F.length - 1 ? 'var(--ink)' : 'var(--muted)').style('font-weight', i === F.length - 1 ? 700 : 400).text(p.lab + (p.partial ? '*' : ''));
+  });
+  const P = F.map((p) => [x0(p.lab) + x0.bandwidth() / 2, y(p.dn), p]);
+  g.append('path').attr('d', d3.line()(P.map((q) => [q[0], q[1]]))).style('fill', 'none').style('stroke', 'var(--ink)').style('stroke-width', 1.2).style('opacity', 0.6);
+  P.forEach((q) => g.append('circle').attr('cx', q[0]).attr('cy', q[1]).attr('r', 3.6).style('fill', q[2].dn >= 0 ? 'var(--pos)' : 'var(--red)').style('stroke', 'var(--panel)').style('stroke-width', 1).style('opacity', q[2].est ? 0.55 : 1).style('pointer-events', 'none'));
+  const lp = F.at(-1), lx = x0(lp.lab) + x0.bandwidth() / 2;
+  [[lp.dc, colC, lx - bw / 2 - 1], [lp.dd, colD, lx + bw / 2 + 1]].forEach(([v, c, xx], j) => g.append('text').attr('x', xx).attr('y', v >= 0 ? y(v) - 5 : y(v) + 13).attr('text-anchor', j ? 'start' : 'end').style('font-size', '11px').style('font-weight', 700).style('fill', c).style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).text(sg(v, 2)));
+  let lx2 = ml; const legend = [['Tín dụng USD', colC, 'rect'], ['Huy động USD', colD, 'rect'], ['Lượng USD dư thay đổi (HĐ − TD)', 'var(--ink)', 'dot']];
+  legend.forEach(([n, c, k]) => {
+    if (k === 'rect') g.append('rect').attr('x', lx2).attr('y', 6).attr('width', 10).attr('height', 10).attr('rx', 2).style('fill', c);
+    else g.append('circle').attr('cx', lx2 + 5).attr('cy', 11).attr('r', 4).style('fill', 'var(--pos)');
+    const tx = g.append('text').attr('x', lx2 + 14).attr('y', 11).attr('dy', '0.35em').style('font-size', '11.5px').style('fill', 'var(--body)').text(n);
+    lx2 += 26 + tx.node().getComputedTextLength();
+  });
+  // ---- read ----
+  const sum = (arr, f) => arr.reduce((a, p) => a + f(p), 0);
+  const yNow = new Date(all.at(-1).t).getUTCFullYear();
+  const cuA = mBal('credU', toUSD), duA = mBal('depU', toUSD), ye = Date.UTC(yNow - 1, 11, 31);
+  const c0 = atOrBefore(cuA, ye), d0 = atOrBefore(duA, ye);
+  const ytd = c0 && d0 && ye - c0[0] < 10 * DAY ? [{dc: lastOf(cuA) - c0[1], dd: lastOf(duA) - d0[1], from: c0[0]}] : [];
+  const nRecent = mode === 'w' ? 4 : 3, rec = all.slice(-nRecent);
+  const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', lượng USD dư ', el('b', null, sg(d - c, 1)), ' tỷ USD']; };
+  rd.append(...bit(`${nRecent} ${mode === 'w' ? 'tuần' : 'tháng'} gần nhất (${dmy(rec[0].from)} → ${dmy(rec.at(-1).t)})`, rec), '. ');
+  if (ytd.length) rd.append(...bit(`Từ đầu năm ${yNow} (${dmy(ytd[0].from)} → ${dmy(cuA.at(-1)[0])})`, ytd), '. ');
+  const lastN = all.at(-1);
+  rd.append(lastN.dn < 0 ? `Kỳ gần nhất lượng USD dư giảm ${vn(-lastN.dn, 2)} tỷ USD: tín dụng USD hút nhiều hơn phần huy động USD bổ sung, ngân hàng phải tự tài trợ phần chênh.` : `Kỳ gần nhất lượng USD dư tăng ${vn(lastN.dn, 2)} tỷ USD: USD nạp vào hệ thống nhiều hơn phần cho vay ra.`);
+  // ---- table (mới nhất trên cùng) ----
+  const thead = el('thead'), hr = el('tr');
+  [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'Δ lượng USD dư', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
+  thead.append(hr); tbl.append(thead);
+  const s2 = (v) => Math.abs(v) < 0.005 ? '0.00' : sg(v, 2);
+  const tb = el('tbody'), mx = Math.max(0.5, ...F.map((p) => Math.abs(p.dn)));
+  [...F].reverse().forEach((p) => {
+    const tr = el('tr', p.est ? 'est' : '');
+    tr.append(el('td', null, mode === 'w' ? dmy(p.end) : p.lab), el('td', null, `${dShort(p.from)} → ${dShort(p.t)}`), el('td', null, vn(p.c, 2)), el('td', null, s2(p.dc)), el('td', null, vn(p.d, 2)), el('td', null, s2(p.dd)));
+    const n = el('td', 'net', s2(p.dn)); n.style.background = `rgba(${css(p.dn < 0 ? '--heatNeg' : '--heatPos')},${(0.1 + 0.6 * Math.min(1, Math.abs(p.dn) / mx)).toFixed(3)})`; tr.append(n);
+    tr.append(el('td', 'nt', [p.est ? 'nội suy' : '', p.partial ? 'đến ' + dmy(p.t) : ''].filter(Boolean).join(', ')));
+    tb.append(tr);
+  });
+  const tot = el('tr', 'tot'), c = sum(F, (p) => p.dc), d = sum(F, (p) => p.dd);
+  tot.append(el('td', null, 'Cộng các kỳ trên'), el('td', null, `${dShort(F[0].from)} → ${dShort(F.at(-1).t)}`), el('td'), el('td', null, sg(c, 2)), el('td'), el('td', null, sg(d, 2)), el('td', null, sg(d - c, 2)), el('td'));
+  tb.append(tot); tbl.append(tb);
 }
 
 // ---------- stress indicators ----------
@@ -2142,6 +2270,7 @@ document.querySelectorAll('#periods button').forEach((b) => b.onclick = () => { 
 document.querySelectorAll('#tenors button').forEach((b) => b.onclick = () => { S.tenor = +b.dataset.t; save(); render(); });
 document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; save(); try { history.replaceState(null, '', '#' + S.tab); } catch (e) {} render(); });
 document.querySelectorAll('#bkW button').forEach((b) => b.onclick = () => { S.bkW = b.dataset.w; save(); render(); });
+document.querySelectorAll('#ffMode button').forEach((b) => b.onclick = () => { S.ffMode = b.dataset.m; save(); renderFxFlows(); });
 document.getElementById('hmSel').onchange = (e) => { S.hm = e.target.value; save(); render(); };
 document.getElementById('srcIn').onchange = (e) => { S.source = e.target.value; save(); };
 const fromHash = location.hash.slice(1); if (['tong-quan', 'ap-luc', 'swap-ndf', 'tin-dung', 'vang', 'ro-tien-te'].includes(fromHash)) S.tab = fromHash;
