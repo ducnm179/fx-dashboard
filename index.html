@@ -452,7 +452,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     <section class="panel">
       <h2 class="rh">Dòng USD từ tín dụng và huy động ngoại tệ<div class="rule"></div></h2>
       <div class="bar">
-        <p class="unit" style="max-width:820px">Tỷ USD, thay đổi số dư trong từng kỳ, đã quy về USD theo tỷ giá của chính ngày số liệu (ngày không giao dịch lấy phiên liền trước) nên không còn tác động tỷ giá. Mỗi kỳ lấy số dư thực gần cuối kỳ nhất; kỳ không có số liệu được nội suy tuyến tính giữa hai kỳ liền kề và tô nhạt. FX inflow bị chuyển hoá ròng = Δ huy động USD − Δ tín dụng USD: dương là USD bị giữ lại trong tiền gửi hoặc dùng trả nợ vay USD thay vì bán ra; âm là cầu USD được đáp ứng bằng vay thay vì mua (đỡ tỷ giá hôm nay, đổi lại nghĩa vụ trả nợ bằng nguồn thu tương lai)</p>
+        <p class="unit" style="max-width:820px">Tỷ USD, thay đổi số dư trong từng kỳ, đã quy về USD theo tỷ giá của chính ngày số liệu (ngày không giao dịch lấy phiên liền trước) nên không còn tác động tỷ giá. Mỗi kỳ lấy số dư thực gần cuối kỳ nhất; kỳ không có số liệu được nội suy tuyến tính giữa hai kỳ liền kề và tô nhạt. Tác động ròng lên FX inflow = Δ tín dụng USD − Δ huy động USD: âm là FX inflow bị thiếu hụt, tức USD bị giữ lại trong tiền gửi hoặc nguồn thu dùng trả nợ vay USD thay vì bán cho ngân hàng; dương là cầu USD được đáp ứng bằng vay thay vì mua (đỡ tỷ giá hôm nay, đổi lại nghĩa vụ trả nợ bằng nguồn thu tương lai)</p>
         <div class="seg" id="ffMode" role="group" aria-label="Tần suất">
           <span class="lbl">Tần suất</span>
           <button id="ff-w" data-m="w">Theo tuần</button>
@@ -469,7 +469,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <details class="note" open style="font-size:12.5px;line-height:1.6;max-width:900px"><summary style="cursor:pointer;color:var(--ink);font-weight:700">Đọc cung cầu ngoại tệ từ hai dòng này</summary>
         <p style="margin:6px 0 0"><b>Huy động USD tăng:</b> doanh nghiệp, cá nhân găm giữ ngoại tệ, hoặc doanh nghiệp có nguồn USD từ xuất khẩu nhưng không bán mà gửi có kỳ hạn. Lượng USD này không chảy ra thị trường thành luồng bán USD cho ngân hàng (FX inflow), nên không hỗ trợ tỷ giá đi xuống. Huy động USD giảm thì ngược lại: USD được rút ra, có thể bán cho ngân hàng hoặc dùng để thanh toán.</p>
         <p style="margin:6px 0 0"><b>Tín dụng USD tăng:</b> doanh nghiệp vay USD để thanh toán nhập khẩu cho các đơn hàng xuất khẩu thay vì mua USD từ ngân hàng, hoặc bán USD vay được lấy VND để phục vụ sản xuất kinh doanh cho phương án xuất khẩu. Cả hai giúp tỷ giá giảm hoặc ổn định trong ngắn hạn. Nhưng theo quy định của NHNN, khách hàng vay USD phải chứng minh có nguồn thu USD từ xuất khẩu trong tương lai để trả nợ. Vì vậy khi khoản vay đáo hạn, USD từ xuất khẩu được dùng để trả nợ thay vì bán ra, và thị trường thiếu đi đúng phần FX inflow đó.</p>
-        <p style="margin:6px 0 0"><b>Chỉ số ròng của mỗi kỳ</b> = Δ huy động USD − Δ tín dụng USD. Dương: FX inflow bị chuyển hoá, tức USD bị giữ lại trong tiền gửi hoặc nguồn thu được dùng trả nợ vay USD thay vì bán cho ngân hàng. Âm: phần cầu USD được đáp ứng bằng vay nhiều hơn phần USD bị giữ lại, đỡ tỷ giá hôm nay nhưng cộng thêm nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị chuyển hoá.</p>
+        <p style="margin:6px 0 0"><b>Tác động ròng lên FX inflow của mỗi kỳ</b> = Δ tín dụng USD − Δ huy động USD. Âm: FX inflow bị thiếu hụt, tức USD bị giữ lại trong tiền gửi hoặc nguồn thu được dùng trả nợ vay USD, khách hàng không bán cho ngân hàng. Dương: phần cầu USD được đáp ứng bằng vay nhiều hơn phần USD bị giữ lại, đỡ tỷ giá hôm nay nhưng cộng thêm nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị thiếu hụt khi khoản vay đáo hạn.</p>
         <p style="margin:6px 0 0"><b>Tóm lại:</b> huy động USD tăng là inflow bị giữ lại hôm nay; tín dụng USD tăng là inflow được dùng trước, đổi bằng inflow ít hơn trong tương lai. Hai dòng cùng tăng mạnh nghĩa là nguồn cung USD hiện tại không đi qua thị trường, còn nguồn cung tương lai đã bị trừ trước.</p>
       </details>
       <div class="scroll"><table class="ff" id="ffTbl"></table></div>
@@ -479,8 +479,8 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="unit">Ước lượng gián tiếp từ số dư: vay USD rồi bán lấy VND (xuất khẩu) hay vay USD thay vì mua USD (nhập khẩu) đều làm giảm cầu USD giao ngay hôm nay và dời nhu cầu sang ngày trả nợ. Số dư không tách được hai trường hợp, cũng không tách được chuyển đổi với thanh toán nhập khẩu. Số USD quy ra tỷ USD theo tỷ giá của ngày số liệu, chọn liên ngân hàng hoặc trung tâm ở mục Dòng USD</p>
       <p class="read" id="cvRead"></p>
       <div class="grid2">
-        <div><div class="ctitle">1. FX inflow bị chuyển hoá ròng luỹ kế và tỷ giá</div><p class="unit">Cột: cộng dồn (Δ huy động USD − Δ tín dụng USD) từ đầu kỳ dữ liệu, tỷ USD (trục trái); cột giảm là vay USD đang thay thế mua ngoại tệ nhiều hơn phần USD bị giữ lại. Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
-        <div><div class="ctitle" id="cv2t">2. FX inflow bị chuyển hoá từ đầu năm: đến từ đâu</div><p class="unit">Tỷ USD. Xanh lá (dương): USD bị giữ lại trong tiền gửi, không bán ra. Đỏ (âm): tín dụng USD tăng, đỡ cầu USD hôm nay nhưng chuyển hoá FX inflow tương lai. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
+        <div><div class="ctitle">1. Tác động ròng lên FX inflow, luỹ kế, và tỷ giá</div><p class="unit">Cột: cộng dồn (Δ tín dụng USD − Δ huy động USD) từ đầu kỳ dữ liệu, tỷ USD (trục trái); cột tăng là vay USD đang thay thế mua ngoại tệ nhiều hơn phần USD bị giữ lại, cột giảm là FX inflow bị thiếu hụt. Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
+        <div><div class="ctitle" id="cv2t">2. Tác động lên FX inflow từ đầu năm: đến từ đâu</div><p class="unit">Tỷ USD. Đỏ (âm): huy động USD tăng, USD bị giữ lại thay vì bán ra, FX inflow bị thiếu hụt. Xanh lá (dương): tín dụng USD tăng, cầu USD được đáp ứng bằng vay, đỡ tỷ giá hôm nay nhưng tạo nghĩa vụ trả nợ bằng FX inflow tương lai. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
         <div><div class="ctitle">3. Tỷ trọng USD trong tín dụng tăng thêm</div><p class="unit">Cột: (tín dụng USD tăng thêm) / (tín dụng tổng tăng thêm) từ đầu năm, %. Đường: tỷ trọng USD trong dư nợ, %</p><div class="chart" id="cv3"></div></div>
         <div><div class="ctitle">4. Đô la hoá tín dụng so với huy động</div><p class="unit">%: USD (quy đổi) / tổng. Hai đường càng xa nhau thì huy động USD càng lớn hơn tín dụng USD</p><div class="chart" id="cv4"></div></div>
       </div>
@@ -1472,8 +1472,8 @@ function renderCredit() {
   const Lp = R('lnh');
   const lnhAt = (t) => { const p = Lp ? atOrBefore(Lp.pts, t) : null; return p ? p[1] : null; };
   const surplus = joinPts(du, cu, (a, b) => a - b);
-  const conv = surplus.length ? surplus.map((p) => [p[0], p[1] - surplus[0][1]]) : [];
-  jobs.push(() => comboBarLine(document.getElementById('cv1'), conv.map((p) => dShort(p[0])), conv.map((p) => p[1]), conv.map((p) => lnhAt(p[0])), {height: 280, fmt: (v) => sg(v, 1), barName: `Chuyển hoá ròng luỹ kế từ ${surplus.length ? dShort(surplus[0][0]) : ''} (tỷ USD)`, lineName: 'USD/VND', empty: 'Cần số dư tín dụng và huy động USD.'}));
+  const conv = surplus.length ? surplus.map((p) => [p[0], surplus[0][1] - p[1]]) : [];
+  jobs.push(() => comboBarLine(document.getElementById('cv1'), conv.map((p) => dShort(p[0])), conv.map((p) => p[1]), conv.map((p) => lnhAt(p[0])), {height: 280, fmt: (v) => sg(v, 1), barName: `Tác động ròng lên FX inflow, luỹ kế từ ${surplus.length ? dShort(surplus[0][0]) : ''} (tỷ USD)`, lineName: 'USD/VND', empty: 'Cần số dư tín dụng và huy động USD.'}));
   // waterfall: last year-end -> latest date that has sector data
   const tcU = mBal('tcU', toUSD), dcU = mBal('dcU', toUSD);
   const tSeg = tcU.length && dcU.length ? Math.min(tcU.at(-1)[0], dcU.at(-1)[0]) : null;
@@ -1488,11 +1488,11 @@ function renderCredit() {
       const steps = [];
       if (tSeg && at(tcU, ye) != null && at(dcU, ye) != null && at(tcU, tEnd) != null && at(dcU, tEnd) != null) {
         const dT = at(tcU, tEnd) - at(tcU, ye), dD = at(dcU, tEnd) - at(dcU, ye);
-        steps.push({name: 'Huy động USD TCKT', v: dT}, {name: 'Huy động USD dân cư', v: dD}, {name: 'Huy động USD khác', v: dDep - dT - dD});
+        steps.push({name: 'Huy động USD TCKT', v: -dT}, {name: 'Huy động USD dân cư', v: -dD}, {name: 'Huy động USD khác', v: -(dDep - dT - dD)});
         wfInfo = {dT, dD};
-      } else steps.push({name: 'Huy động USD', v: dDep});
-      steps.push({name: 'Tín dụng USD tăng thêm', v: -dCred}, {name: 'Chuyển hoá ròng', v: dDep - dCred, total: true});
-      document.getElementById('cv2t').textContent = `2. FX inflow bị chuyển hoá từ đầu năm: đến từ đâu (${dmy(ye)} → ${dmy(tEnd)})`;
+      } else steps.push({name: 'Huy động USD tăng thêm', v: -dDep});
+      steps.push({name: 'Tín dụng USD tăng thêm', v: dCred}, {name: 'Tác động ròng', v: dCred - dDep, total: true});
+      document.getElementById('cv2t').textContent = `2. Tác động lên FX inflow từ đầu năm: đến từ đâu (${dmy(ye)} → ${dmy(tEnd)})`;
       jobs.push(() => waterfall(document.getElementById('cv2'), steps, {height: 280}));
       wfInfo = {...(wfInfo || {}), dCred, dDep, ye, tEnd};
     }
@@ -1533,11 +1533,11 @@ function renderCredit() {
   jobs.forEach((j) => j());
   const cvr = document.getElementById('cvRead'); cvr.replaceChildren();
   if (wfInfo && surplus.length) {
-    const net = wfInfo.dDep - wfInfo.dCred;
+    const net = wfInfo.dCred - wfInfo.dDep;
     cvr.append(`Từ ${dmy(wfInfo.ye)} đến ${dmy(wfInfo.tEnd)}: huy động USD ${wfInfo.dDep >= 0 ? 'tăng' : 'giảm'} `, el('b', null, vn(Math.abs(wfInfo.dDep), 1) + ' tỷ USD'));
     if (wfInfo.dT != null) cvr.append(` (TCKT ${sg(wfInfo.dT, 1)}, dân cư ${sg(wfInfo.dD, 1)})`);
     cvr.append(wfInfo.dDep >= 0 ? ', phần USD bị giữ lại thay vì bán ra; tín dụng USD tăng ' : ', USD được rút ra; tín dụng USD tăng ', el('b', null, vn(wfInfo.dCred, 1) + ' tỷ USD'), ', phần cầu USD được đáp ứng bằng vay thay vì mua. ');
-    cvr.append(net >= 0 ? 'Ròng ' : 'Ròng: vay USD đỡ cầu ngoại tệ hiện tại ', el('b', null, vn(Math.abs(net), 1) + ' tỷ USD'), net >= 0 ? ' FX inflow bị chuyển hoá, không hỗ trợ tỷ giá.' : `, đổi lại ${vn(wfInfo.dCred, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ bị chuyển hoá sang trả nợ.`);
+    cvr.append(net < 0 ? 'Tác động ròng ' : 'Tác động ròng ', el('b', null, sg(net, 1) + ' tỷ USD'), net < 0 ? ': FX inflow bị thiếu hụt, không hỗ trợ tỷ giá.' : `: vay USD đỡ cầu ngoại tệ hiện tại, đổi lại ${vn(wfInfo.dCred, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ dùng để trả nợ thay vì bán ra.`);
     const li = incr.at(-1), ls = stock.at(-1);
     if (li && ls) cvr.append(' ', el('b', null, vn(li[1], 1) + '%'), ' tín dụng tăng thêm từ đầu năm là USD, trong khi USD chiếm ', el('b', null, vn(ls[1], 1) + '%'), ' dư nợ.');
     const l0 = lnhAt(wfInfo.ye), l1 = lnhAt(wfInfo.tEnd);
@@ -1611,7 +1611,7 @@ function fxFlows(mode) {
     const q = lv[i], dc = p.c - q.c, dd = p.d - q.d;
     const lab = mode === 'w' ? dShort(p.end).slice(0, 5) : `${String(new Date(p.end).getUTCMonth() + 1).padStart(2, '0')}/${String(new Date(p.end).getUTCFullYear()).slice(2)}`;
     const partial = mode === 'm' && i === lv.length - 2 && p.end - p.t > 5 * DAY;
-    return {...p, lab, dc, dd, dn: dd - dc, est: p.est || q.est, from: q.t, partial};
+    return {...p, lab, dc, dd, dn: dc - dd, est: p.est || q.est, from: q.t, partial};
   });
 }
 function renderFxFlows() {
@@ -1641,7 +1641,7 @@ function renderFxFlows() {
   F.forEach((p, i) => {
     const cx = x0(p.lab) + x0.bandwidth() / 2, op = p.est ? 0.4 : 1;
     const gg = g.append('g');
-    gg.append('title').text(`${mode === 'w' ? 'Tuần kết thúc ' + dmy(p.end) : 'Tháng ' + p.lab}${p.est ? ' (có nội suy)' : ''}${p.partial ? ' (đến ' + dmy(p.t) + ')' : ''}\nSố dư so sánh: ${dmy(p.from)} → ${dmy(p.t)}\nTín dụng USD: ${sg(p.dc, 2)} tỷ USD\nHuy động USD: ${sg(p.dd, 2)} tỷ USD\nFX inflow bị chuyển hoá ròng: ${sg(p.dn, 2)} tỷ USD`);
+    gg.append('title').text(`${mode === 'w' ? 'Tuần kết thúc ' + dmy(p.end) : 'Tháng ' + p.lab}${p.est ? ' (có nội suy)' : ''}${p.partial ? ' (đến ' + dmy(p.t) + ')' : ''}\nSố dư so sánh: ${dmy(p.from)} → ${dmy(p.t)}\nTín dụng USD: ${sg(p.dc, 2)} tỷ USD\nHuy động USD: ${sg(p.dd, 2)} tỷ USD\nTác động ròng lên FX inflow: ${sg(p.dn, 2)} tỷ USD${p.dn < 0 ? ' (inflow bị thiếu hụt)' : ''}`);
     [[p.dc, colC, cx - bw - 1], [p.dd, colD, cx + 1]].forEach(([v, c, xx]) => gg.append('rect').attr('x', xx).attr('width', bw).attr('y', Math.min(y(v), y(0))).attr('height', Math.max(1, Math.abs(y(v) - y(0)))).attr('rx', 1.5).style('fill', c).style('opacity', op));
     gg.append('rect').attr('x', x0(p.lab)).attr('width', x0.bandwidth()).attr('y', mt).attr('height', H - mt - mb).style('fill', 'transparent');
     if (i === F.length - 1 || (F.length - 1 - i) % step === 0) g.append('text').attr('x', cx).attr('y', H - mb + 16).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', i === F.length - 1 ? 'var(--ink)' : 'var(--muted)').style('font-weight', i === F.length - 1 ? 700 : 400).text(p.lab + (p.partial ? '*' : ''));
@@ -1651,7 +1651,7 @@ function renderFxFlows() {
   P.forEach((q) => g.append('circle').attr('cx', q[0]).attr('cy', q[1]).attr('r', 3.6).style('fill', q[2].dn >= 0 ? 'var(--pos)' : 'var(--red)').style('stroke', 'var(--panel)').style('stroke-width', 1).style('opacity', q[2].est ? 0.55 : 1).style('pointer-events', 'none'));
   const lp = F.at(-1), lx = x0(lp.lab) + x0.bandwidth() / 2;
   [[lp.dc, colC, lx - bw / 2 - 1], [lp.dd, colD, lx + bw / 2 + 1]].forEach(([v, c, xx], j) => g.append('text').attr('x', xx).attr('y', v >= 0 ? y(v) - 5 : y(v) + 13).attr('text-anchor', j ? 'start' : 'end').style('font-size', '11px').style('font-weight', 700).style('fill', c).style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).text(sg(v, 2)));
-  let lx2 = ml; const legend = [['Tín dụng USD', colC, 'rect'], ['Huy động USD', colD, 'rect'], ['FX inflow bị chuyển hoá ròng (ΔHĐ − ΔTD)', 'var(--ink)', 'dot']];
+  let lx2 = ml; const legend = [['Tín dụng USD', colC, 'rect'], ['Huy động USD', colD, 'rect'], ['Tác động ròng lên FX inflow (ΔTD − ΔHĐ)', 'var(--ink)', 'dot']];
   legend.forEach(([n, c, k]) => {
     if (k === 'rect') g.append('rect').attr('x', lx2).attr('y', 6).attr('width', 10).attr('height', 10).attr('rx', 2).style('fill', c);
     else g.append('circle').attr('cx', lx2 + 5).attr('cy', 11).attr('r', 4).style('fill', 'var(--pos)');
@@ -1665,7 +1665,7 @@ function renderFxFlows() {
   const c0 = atOrBefore(cuA, ye), d0 = atOrBefore(duA, ye);
   const ytd = c0 && d0 && ye - c0[0] < 10 * DAY ? [{dc: lastOf(cuA) - c0[1], dd: lastOf(duA) - d0[1], from: c0[0]}] : [];
   const nRecent = mode === 'w' ? 4 : 3, rec = all.slice(-nRecent);
-  const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', FX inflow bị chuyển hoá ròng ', el('b', null, sg(d - c, 1)), ' tỷ USD']; };
+  const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', tác động ròng lên FX inflow ', el('b', null, sg(c - d, 1)), ' tỷ USD']; };
   rd.append(...bit(`${nRecent} ${mode === 'w' ? 'tuần' : 'tháng'} gần nhất (${dmy(rec[0].from)} → ${dmy(rec.at(-1).t)})`, rec), '. ');
   if (ytd.length) rd.append(...bit(`Từ đầu năm ${yNow} (${dmy(ytd[0].from)} → ${dmy(cuA.at(-1)[0])})`, ytd), '. ');
   if (ytd.length) {
@@ -1673,7 +1673,7 @@ function renderFxFlows() {
     rd.append(el('br'), el('b', null, 'Hàm ý từ đầu năm: '),
       c >= 0 ? `khoảng ${vn(c, 1)} tỷ USD nhu cầu USD đã được đáp ứng bằng vay thay vì mua từ ngân hàng (đỡ tỷ giá hôm nay), đổi lại ${vn(c, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ dùng để trả nợ thay vì bán ra. ` : `tín dụng USD giảm ${vn(-c, 1)} tỷ USD, tức nguồn thu USD đã được dùng trả nợ thay vì bán ra. `,
       d >= 0 ? `Huy động USD tăng ${vn(d, 1)} tỷ USD: lượng USD này được giữ lại trong ngân hàng, không thành inflow. ` : `Huy động USD giảm ${vn(-d, 1)} tỷ USD: USD được rút ra, một phần có thể đã bán cho ngân hàng. `,
-      d - c >= 0 ? `Ròng: ${vn(d - c, 1)} tỷ USD FX inflow bị chuyển hoá, không hỗ trợ tỷ giá.` : `Ròng: vay USD đã đỡ ${vn(c - d, 1)} tỷ USD cầu ngoại tệ hiện tại, nhưng để lại ${vn(c, 1)} tỷ USD nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị chuyển hoá khi các khoản vay đáo hạn.`);
+      c - d < 0 ? `Ròng ${sg(c - d, 1)} tỷ USD: FX inflow bị thiếu hụt, không hỗ trợ tỷ giá.` : `Ròng ${sg(c - d, 1)} tỷ USD: vay USD đã đỡ cầu ngoại tệ hiện tại, nhưng để lại ${vn(c, 1)} tỷ USD nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị thiếu hụt khi các khoản vay đáo hạn.`);
   }
   const lastN = all.at(-1);
   rd.append(el('br'), el('b', null, `Kỳ gần nhất (${dShort(lastN.from)} → ${dShort(lastN.t)}): `),
@@ -1681,7 +1681,7 @@ function renderFxFlows() {
     lastN.dc >= 0 ? `tín dụng USD +${vn(lastN.dc, 2)} tỷ USD đỡ cầu USD hiện tại nhưng trừ trước inflow tương lai.` : `tín dụng USD −${vn(-lastN.dc, 2)} tỷ USD: nguồn thu USD dùng để trả nợ thay vì bán ra.`);
   // ---- table (mới nhất trên cùng) ----
   const thead = el('thead'), hr = el('tr');
-  [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'FX inflow bị chuyển hoá ròng', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
+  [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'Tác động ròng lên FX inflow', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
   thead.append(hr); tbl.append(thead);
   const s2 = (v) => Math.abs(v) < 0.005 ? '0.00' : sg(v, 2);
   const tb = el('tbody'), mx = Math.max(0.5, ...F.map((p) => Math.abs(p.dn)));
@@ -1693,7 +1693,7 @@ function renderFxFlows() {
     tb.append(tr);
   });
   const tot = el('tr', 'tot'), c = sum(F, (p) => p.dc), d = sum(F, (p) => p.dd);
-  tot.append(el('td', null, 'Cộng các kỳ trên'), el('td', null, `${dShort(F[0].from)} → ${dShort(F.at(-1).t)}`), el('td'), el('td', null, sg(c, 2)), el('td'), el('td', null, sg(d, 2)), el('td', null, sg(d - c, 2)), el('td'));
+  tot.append(el('td', null, 'Cộng các kỳ trên'), el('td', null, `${dShort(F[0].from)} → ${dShort(F.at(-1).t)}`), el('td'), el('td', null, sg(c, 2)), el('td'), el('td', null, sg(d, 2)), el('td', null, sg(c - d, 2)), el('td'));
   tb.append(tot); tbl.append(tb);
 }
 
