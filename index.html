@@ -431,7 +431,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     </section>
     <section class="panel">
       <div class="grid2">
-        <div><h2 class="rh">Chênh lệch số dư tín dụng − huy động<div class="rule"></div></h2><p class="unit">Đơn vị: nghìn tỷ VND. VND dương: cho vay vượt huy động. USD âm: huy động USD vượt cho vay USD (hệ thống thừa USD)</p><div class="chart" id="crGap"></div></div>
+        <div><h2 class="rh">Chênh lệch số dư tín dụng − huy động<div class="rule"></div></h2><p class="unit">Đơn vị: nghìn tỷ VND. VND dương: cho vay vượt huy động. USD âm: huy động USD vượt cho vay USD</p><div class="chart" id="crGap"></div></div>
         <div><h2 class="rh">Tỷ lệ cho vay trên huy động (LDR xấp xỉ)<div class="rule"></div></h2><p class="unit">Đơn vị: % = tín dụng / huy động. Xấp xỉ, không phải LDR theo quy định (Thông tư 22)</p><div class="chart" id="crLdr"></div></div>
       </div>
       <p class="read" id="crGapRead"></p>
@@ -445,18 +445,23 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
     </section>
     <section class="panel">
       <h2 class="rh">Tín dụng và huy động USD theo nguyên tệ<div class="rule"></div></h2>
-      <p class="unit">Đơn vị: tỷ USD = số dư quy đổi / tỷ giá USD/VND liên ngân hàng cùng ngày (giả định, nguồn có thể quy đổi theo tỷ giá khác). Bỏ tác động tỷ giá khỏi tăng trưởng USD</p>
+      <p class="unit">Đơn vị: tỷ USD = số dư quy đổi / tỷ giá USD/VND của chính ngày số liệu (liên ngân hàng hoặc trung tâm, chọn ở mục Dòng USD bên dưới). Bỏ tác động tỷ giá khỏi tăng trưởng USD</p>
       <div class="chart" id="crUsd"></div>
       <p class="read" id="crUsdRead"></p>
     </section>
     <section class="panel">
       <h2 class="rh">Dòng USD từ tín dụng và huy động ngoại tệ<div class="rule"></div></h2>
       <div class="bar">
-        <p class="unit" style="max-width:820px">Tỷ USD, thay đổi số dư trong từng kỳ, đã quy về USD theo tỷ giá liên ngân hàng cùng ngày nên không còn tác động tỷ giá. Mỗi kỳ lấy số dư thực gần cuối kỳ nhất; kỳ không có số liệu được nội suy tuyến tính giữa hai kỳ liền kề và tô nhạt. "Lượng USD dư" = huy động USD − tín dụng USD</p>
+        <p class="unit" style="max-width:820px">Tỷ USD, thay đổi số dư trong từng kỳ, đã quy về USD theo tỷ giá của chính ngày số liệu (ngày không giao dịch lấy phiên liền trước) nên không còn tác động tỷ giá. Mỗi kỳ lấy số dư thực gần cuối kỳ nhất; kỳ không có số liệu được nội suy tuyến tính giữa hai kỳ liền kề và tô nhạt. FX inflow bị chuyển hoá ròng = Δ huy động USD − Δ tín dụng USD: dương là USD bị giữ lại trong tiền gửi hoặc dùng trả nợ vay USD thay vì bán ra; âm là cầu USD được đáp ứng bằng vay thay vì mua (đỡ tỷ giá hôm nay, đổi lại nghĩa vụ trả nợ bằng nguồn thu tương lai)</p>
         <div class="seg" id="ffMode" role="group" aria-label="Tần suất">
           <span class="lbl">Tần suất</span>
           <button id="ff-w" data-m="w">Theo tuần</button>
           <button id="ff-m" data-m="m">Theo tháng</button>
+        </div>
+        <div class="seg" id="ffRate" role="group" aria-label="Tỷ giá quy đổi">
+          <span class="lbl">Quy đổi USD theo</span>
+          <button id="ffr-lnh" data-r="lnh">Liên ngân hàng</button>
+          <button id="ffr-central" data-r="central">Trung tâm</button>
         </div>
       </div>
       <p class="read" id="ffRead"></p>
@@ -464,19 +469,20 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <details class="note" open style="font-size:12.5px;line-height:1.6;max-width:900px"><summary style="cursor:pointer;color:var(--ink);font-weight:700">Đọc cung cầu ngoại tệ từ hai dòng này</summary>
         <p style="margin:6px 0 0"><b>Huy động USD tăng:</b> doanh nghiệp, cá nhân găm giữ ngoại tệ, hoặc doanh nghiệp có nguồn USD từ xuất khẩu nhưng không bán mà gửi có kỳ hạn. Lượng USD này không chảy ra thị trường thành luồng bán USD cho ngân hàng (FX inflow), nên không hỗ trợ tỷ giá đi xuống. Huy động USD giảm thì ngược lại: USD được rút ra, có thể bán cho ngân hàng hoặc dùng để thanh toán.</p>
         <p style="margin:6px 0 0"><b>Tín dụng USD tăng:</b> doanh nghiệp vay USD để thanh toán nhập khẩu cho các đơn hàng xuất khẩu thay vì mua USD từ ngân hàng, hoặc bán USD vay được lấy VND để phục vụ sản xuất kinh doanh cho phương án xuất khẩu. Cả hai giúp tỷ giá giảm hoặc ổn định trong ngắn hạn. Nhưng theo quy định của NHNN, khách hàng vay USD phải chứng minh có nguồn thu USD từ xuất khẩu trong tương lai để trả nợ. Vì vậy khi khoản vay đáo hạn, USD từ xuất khẩu được dùng để trả nợ thay vì bán ra, và thị trường thiếu đi đúng phần FX inflow đó.</p>
+        <p style="margin:6px 0 0"><b>Chỉ số ròng của mỗi kỳ</b> = Δ huy động USD − Δ tín dụng USD. Dương: FX inflow bị chuyển hoá, tức USD bị giữ lại trong tiền gửi hoặc nguồn thu được dùng trả nợ vay USD thay vì bán cho ngân hàng. Âm: phần cầu USD được đáp ứng bằng vay nhiều hơn phần USD bị giữ lại, đỡ tỷ giá hôm nay nhưng cộng thêm nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị chuyển hoá.</p>
         <p style="margin:6px 0 0"><b>Tóm lại:</b> huy động USD tăng là inflow bị giữ lại hôm nay; tín dụng USD tăng là inflow được dùng trước, đổi bằng inflow ít hơn trong tương lai. Hai dòng cùng tăng mạnh nghĩa là nguồn cung USD hiện tại không đi qua thị trường, còn nguồn cung tương lai đã bị trừ trước.</p>
       </details>
       <div class="scroll"><table class="ff" id="ffTbl"></table></div>
     </section>
     <section class="panel">
       <h2 class="rh">Chuyển đổi USD – VND qua hệ thống ngân hàng<div class="rule"></div></h2>
-      <p class="unit">Ước lượng gián tiếp từ số dư: vay USD rồi bán lấy VND (xuất khẩu) hay vay USD thay vì mua USD (nhập khẩu) đều làm giảm cầu USD giao ngay hôm nay và dời nhu cầu sang ngày trả nợ. Số dư không tách được hai trường hợp, cũng không tách được chuyển đổi với thanh toán nhập khẩu. Số USD quy ra tỷ USD theo tỷ giá liên ngân hàng cùng ngày</p>
+      <p class="unit">Ước lượng gián tiếp từ số dư: vay USD rồi bán lấy VND (xuất khẩu) hay vay USD thay vì mua USD (nhập khẩu) đều làm giảm cầu USD giao ngay hôm nay và dời nhu cầu sang ngày trả nợ. Số dư không tách được hai trường hợp, cũng không tách được chuyển đổi với thanh toán nhập khẩu. Số USD quy ra tỷ USD theo tỷ giá của ngày số liệu, chọn liên ngân hàng hoặc trung tâm ở mục Dòng USD</p>
       <p class="read" id="cvRead"></p>
       <div class="grid2">
-        <div><div class="ctitle">1. Lượng USD dư của hệ thống và tỷ giá</div><p class="unit">Cột: huy động USD − tín dụng USD, tỷ USD (trục trái). Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
-        <div><div class="ctitle" id="cv2t">2. Lượng USD dư thay đổi vì đâu</div><p class="unit">Tỷ USD. Xanh lá: làm tăng lượng USD dư, đỏ: làm giảm. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
+        <div><div class="ctitle">1. FX inflow bị chuyển hoá ròng luỹ kế và tỷ giá</div><p class="unit">Cột: cộng dồn (Δ huy động USD − Δ tín dụng USD) từ đầu kỳ dữ liệu, tỷ USD (trục trái); cột giảm là vay USD đang thay thế mua ngoại tệ nhiều hơn phần USD bị giữ lại. Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
+        <div><div class="ctitle" id="cv2t">2. FX inflow bị chuyển hoá từ đầu năm: đến từ đâu</div><p class="unit">Tỷ USD. Xanh lá (dương): USD bị giữ lại trong tiền gửi, không bán ra. Đỏ (âm): tín dụng USD tăng, đỡ cầu USD hôm nay nhưng chuyển hoá FX inflow tương lai. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
         <div><div class="ctitle">3. Tỷ trọng USD trong tín dụng tăng thêm</div><p class="unit">Cột: (tín dụng USD tăng thêm) / (tín dụng tổng tăng thêm) từ đầu năm, %. Đường: tỷ trọng USD trong dư nợ, %</p><div class="chart" id="cv3"></div></div>
-        <div><div class="ctitle">4. Đô la hoá tín dụng so với huy động</div><p class="unit">%: USD (quy đổi) / tổng. Khoảng cách giữa hai đường là phần đệm USD của hệ thống</p><div class="chart" id="cv4"></div></div>
+        <div><div class="ctitle">4. Đô la hoá tín dụng so với huy động</div><p class="unit">%: USD (quy đổi) / tổng. Hai đường càng xa nhau thì huy động USD càng lớn hơn tín dụng USD</p><div class="chart" id="cv4"></div></div>
       </div>
       <div><div class="ctitle">5. Tỷ trọng USD trong tiền gửi tăng thêm, theo khu vực</div><p class="unit">% = thay đổi tiền gửi USD (tỷ USD × tỷ giá cuối kỳ, bỏ tác động tỷ giá) / thay đổi tiền gửi VND + USD của khu vực đó, tính từ đầu năm. Âm: khu vực đó giảm tiền gửi USD trong khi tiền gửi VND tăng</p><div class="chart" id="cv5"></div></div>
     </section>
@@ -1301,10 +1307,10 @@ function toVND(s, p) { // -> tỷ VND
   if (s.unit === 'triệu USD' || s.unit === 'tỷ USD') { const L = R('lnh'); const l = L ? atOrBefore(L.pts, p[0]) : null; if (!l) return null; return s.unit === 'triệu USD' ? p[1] * l[1] / 1000 : p[1] * l[1]; }
   return p[1];
 }
-function toUSD(s, p) { // -> tỷ USD
+function toUSD(s, p) { // -> tỷ USD, quy đổi theo tỷ giá cùng ngày (LNH hoặc trung tâm, chọn ở mục Dòng USD)
   if (s.unit === 'triệu USD') return p[1] / 1000;
   if (s.unit === 'tỷ USD') return p[1];
-  const L = R('lnh'); const l = L ? atOrBefore(L.pts, p[0]) : null; const v = toVND(s, p);
+  const L = R(S.usdRate === 'central' && R('central') ? 'central' : 'lnh'); const l = L ? atOrBefore(L.pts, p[0]) : null; const v = toVND(s, p);
   return l && v != null ? v / l[1] : null;
 }
 const mBal = (role, conv = toVND) => { const s = MS(role); return s ? s.pts.map((p) => [p[0], conv(s, p)]).filter((p) => p[1] != null) : []; };
@@ -1466,7 +1472,8 @@ function renderCredit() {
   const Lp = R('lnh');
   const lnhAt = (t) => { const p = Lp ? atOrBefore(Lp.pts, t) : null; return p ? p[1] : null; };
   const surplus = joinPts(du, cu, (a, b) => a - b);
-  jobs.push(() => comboBarLine(document.getElementById('cv1'), surplus.map((p) => dShort(p[0])), surplus.map((p) => p[1]), surplus.map((p) => lnhAt(p[0])), {height: 280, fmt: (v) => vn(v, 1), barName: 'Lượng USD dư (tỷ USD)', lineName: 'USD/VND', empty: 'Cần số dư tín dụng và huy động USD.'}));
+  const conv = surplus.length ? surplus.map((p) => [p[0], p[1] - surplus[0][1]]) : [];
+  jobs.push(() => comboBarLine(document.getElementById('cv1'), conv.map((p) => dShort(p[0])), conv.map((p) => p[1]), conv.map((p) => lnhAt(p[0])), {height: 280, fmt: (v) => sg(v, 1), barName: `Chuyển hoá ròng luỹ kế từ ${surplus.length ? dShort(surplus[0][0]) : ''} (tỷ USD)`, lineName: 'USD/VND', empty: 'Cần số dư tín dụng và huy động USD.'}));
   // waterfall: last year-end -> latest date that has sector data
   const tcU = mBal('tcU', toUSD), dcU = mBal('dcU', toUSD);
   const tSeg = tcU.length && dcU.length ? Math.min(tcU.at(-1)[0], dcU.at(-1)[0]) : null;
@@ -1478,14 +1485,14 @@ function renderCredit() {
     const ye = [...surplus].reverse().find((p) => p[0] <= yEnd)?.[0];
     if (ye != null && at(du, tEnd) != null && at(cu, tEnd) != null) {
       const dCred = at(cu, tEnd) - at(cu, ye), dDep = at(du, tEnd) - at(du, ye);
-      const steps = [{name: `Cuối năm ${new Date(ye).getUTCFullYear()}`, v: at(du, ye) - at(cu, ye), total: true}];
+      const steps = [];
       if (tSeg && at(tcU, ye) != null && at(dcU, ye) != null && at(tcU, tEnd) != null && at(dcU, tEnd) != null) {
         const dT = at(tcU, tEnd) - at(tcU, ye), dD = at(dcU, tEnd) - at(dcU, ye);
         steps.push({name: 'Huy động USD TCKT', v: dT}, {name: 'Huy động USD dân cư', v: dD}, {name: 'Huy động USD khác', v: dDep - dT - dD});
         wfInfo = {dT, dD};
       } else steps.push({name: 'Huy động USD', v: dDep});
-      steps.push({name: 'Tín dụng USD tăng thêm', v: -dCred}, {name: dShort(tEnd), v: at(du, tEnd) - at(cu, tEnd), total: true});
-      document.getElementById('cv2t').textContent = `2. Lượng USD dư thay đổi vì đâu (${dmy(ye)} → ${dmy(tEnd)})`;
+      steps.push({name: 'Tín dụng USD tăng thêm', v: -dCred}, {name: 'Chuyển hoá ròng', v: dDep - dCred, total: true});
+      document.getElementById('cv2t').textContent = `2. FX inflow bị chuyển hoá từ đầu năm: đến từ đâu (${dmy(ye)} → ${dmy(tEnd)})`;
       jobs.push(() => waterfall(document.getElementById('cv2'), steps, {height: 280}));
       wfInfo = {...(wfInfo || {}), dCred, dDep, ye, tEnd};
     }
@@ -1526,15 +1533,15 @@ function renderCredit() {
   jobs.forEach((j) => j());
   const cvr = document.getElementById('cvRead'); cvr.replaceChildren();
   if (wfInfo && surplus.length) {
-    const s0 = surplus.find((p) => p[0] === wfInfo.ye), s1 = surplus.at(-1);
-    cvr.append(`Từ ${dmy(wfInfo.ye)} đến ${dmy(s1[0])}, lượng USD dư của hệ thống giảm từ `, el('b', null, vn(s0[1], 1) + ' tỷ USD'), ' xuống ', el('b', null, vn(s1[1], 1) + ' tỷ USD'), '.');
-    cvr.append(` Đến ${dmy(wfInfo.tEnd)}, tín dụng USD tăng `, el('b', null, vn(wfInfo.dCred, 1) + ' tỷ USD'), ', huy động USD thay đổi ', el('b', null, sg(wfInfo.dDep, 1) + ' tỷ USD'));
+    const net = wfInfo.dDep - wfInfo.dCred;
+    cvr.append(`Từ ${dmy(wfInfo.ye)} đến ${dmy(wfInfo.tEnd)}: huy động USD ${wfInfo.dDep >= 0 ? 'tăng' : 'giảm'} `, el('b', null, vn(Math.abs(wfInfo.dDep), 1) + ' tỷ USD'));
     if (wfInfo.dT != null) cvr.append(` (TCKT ${sg(wfInfo.dT, 1)}, dân cư ${sg(wfInfo.dD, 1)})`);
-    cvr.append('.');
+    cvr.append(wfInfo.dDep >= 0 ? ', phần USD bị giữ lại thay vì bán ra; tín dụng USD tăng ' : ', USD được rút ra; tín dụng USD tăng ', el('b', null, vn(wfInfo.dCred, 1) + ' tỷ USD'), ', phần cầu USD được đáp ứng bằng vay thay vì mua. ');
+    cvr.append(net >= 0 ? 'Ròng ' : 'Ròng: vay USD đỡ cầu ngoại tệ hiện tại ', el('b', null, vn(Math.abs(net), 1) + ' tỷ USD'), net >= 0 ? ' FX inflow bị chuyển hoá, không hỗ trợ tỷ giá.' : `, đổi lại ${vn(wfInfo.dCred, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ bị chuyển hoá sang trả nợ.`);
     const li = incr.at(-1), ls = stock.at(-1);
     if (li && ls) cvr.append(' ', el('b', null, vn(li[1], 1) + '%'), ' tín dụng tăng thêm từ đầu năm là USD, trong khi USD chiếm ', el('b', null, vn(ls[1], 1) + '%'), ' dư nợ.');
-    const l0 = lnhAt(wfInfo.ye), l1 = lnhAt(s1[0]);
-    if (l0 && l1) cvr.append(` Cùng giai đoạn USD/VND ${l1 < l0 ? 'giảm' : 'tăng'} từ ${vn(l0, 0)} xuống ${vn(l1, 0)}`.replace(l1 < l0 ? 'xxx' : 'xuống', l1 < l0 ? 'xuống' : 'lên'), '. Hai diễn biến trùng thời điểm, phù hợp với giả thuyết dòng USD chuyển đổi hỗ trợ VND, nhưng chưa đủ để kết luận quan hệ nhân quả.');
+    const l0 = lnhAt(wfInfo.ye), l1 = lnhAt(wfInfo.tEnd);
+    if (l0 && l1) cvr.append(` Cùng giai đoạn USD/VND ${l1 < l0 ? 'giảm' : 'tăng'} từ ${vn(l0, 0)} xuống ${vn(l1, 0)}`.replace(l1 < l0 ? 'xxx' : 'xuống', l1 < l0 ? 'xuống' : 'lên'), '. Hai diễn biến trùng thời điểm, phù hợp với giả thuyết vay USD thay mua ngoại tệ đã đỡ tỷ giá, nhưng chưa đủ để kết luận quan hệ nhân quả.');
   }
   // readings
   const last = (a) => a.at(-1);
@@ -1572,7 +1579,7 @@ function renderCredit() {
     ['Tín dụng VND YTD', MDER.ytd('credV'), (v) => vn(v, 2)], ['Huy động VND YTD', MDER.ytd('depV'), (v) => vn(v, 2)],
     ['Tín dụng USD YTD', MDER.ytd('credU'), (v) => vn(v, 2)], ['Huy động USD YTD', MDER.ytd('depU'), (v) => vn(v, 2)],
     ['LDR VND', MDER.ldr('V'), (v) => vn(v, 1)], ['LDR USD', MDER.ldr('U'), (v) => vn(v, 1)], ['Đô la hoá huy động', dT, (v) => vn(v, 2)],
-    ['Thặng dư huy động USD', gU.map((p) => [p[0], -p[1]]), (v) => vn(v, 0)],
+    ['Tín dụng USD (tỷ USD)', mBal('credU', toUSD), (v) => vn(v, 2)], ['Huy động USD (tỷ USD)', mBal('depU', toUSD), (v) => vn(v, 2)],
   ].filter((r) => r[1].length);
   const dts = Array.from(new Set(rowsDef.flatMap((r) => r[1].map((p) => p[0])))).sort((a, b) => a - b);
   const thead = el('thead'), hr = el('tr'); hr.append(el('th', null, 'Chỉ tiêu')); dts.forEach((t) => hr.append(el('th', null, dmy(t)))); thead.append(hr); tbl.append(thead);
@@ -1611,6 +1618,8 @@ function renderFxFlows() {
   const lastOf = (a) => a.at(-1)[1];
   const mode = S.ffMode === 'm' ? 'm' : 'w';
   document.querySelectorAll('#ffMode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+  const rate = S.usdRate === 'central' ? 'central' : 'lnh';
+  document.querySelectorAll('#ffRate button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === rate)));
   const all = fxFlows(mode), host = document.getElementById('ffChart'), tbl = document.getElementById('ffTbl'), rd = document.getElementById('ffRead');
   host.replaceChildren(); tbl.replaceChildren(); rd.replaceChildren();
   if (!all.length) return noData(host, 'Cần số dư tín dụng và huy động USD (quy đổi) cùng ngày, ít nhất hai kỳ.');
@@ -1632,7 +1641,7 @@ function renderFxFlows() {
   F.forEach((p, i) => {
     const cx = x0(p.lab) + x0.bandwidth() / 2, op = p.est ? 0.4 : 1;
     const gg = g.append('g');
-    gg.append('title').text(`${mode === 'w' ? 'Tuần kết thúc ' + dmy(p.end) : 'Tháng ' + p.lab}${p.est ? ' (có nội suy)' : ''}${p.partial ? ' (đến ' + dmy(p.t) + ')' : ''}\nSố dư so sánh: ${dmy(p.from)} → ${dmy(p.t)}\nTín dụng USD: ${sg(p.dc, 2)} tỷ USD\nHuy động USD: ${sg(p.dd, 2)} tỷ USD\nLượng USD dư: ${sg(p.dn, 2)} tỷ USD`);
+    gg.append('title').text(`${mode === 'w' ? 'Tuần kết thúc ' + dmy(p.end) : 'Tháng ' + p.lab}${p.est ? ' (có nội suy)' : ''}${p.partial ? ' (đến ' + dmy(p.t) + ')' : ''}\nSố dư so sánh: ${dmy(p.from)} → ${dmy(p.t)}\nTín dụng USD: ${sg(p.dc, 2)} tỷ USD\nHuy động USD: ${sg(p.dd, 2)} tỷ USD\nFX inflow bị chuyển hoá ròng: ${sg(p.dn, 2)} tỷ USD`);
     [[p.dc, colC, cx - bw - 1], [p.dd, colD, cx + 1]].forEach(([v, c, xx]) => gg.append('rect').attr('x', xx).attr('width', bw).attr('y', Math.min(y(v), y(0))).attr('height', Math.max(1, Math.abs(y(v) - y(0)))).attr('rx', 1.5).style('fill', c).style('opacity', op));
     gg.append('rect').attr('x', x0(p.lab)).attr('width', x0.bandwidth()).attr('y', mt).attr('height', H - mt - mb).style('fill', 'transparent');
     if (i === F.length - 1 || (F.length - 1 - i) % step === 0) g.append('text').attr('x', cx).attr('y', H - mb + 16).attr('text-anchor', 'middle').style('font-size', '11px').style('fill', i === F.length - 1 ? 'var(--ink)' : 'var(--muted)').style('font-weight', i === F.length - 1 ? 700 : 400).text(p.lab + (p.partial ? '*' : ''));
@@ -1642,7 +1651,7 @@ function renderFxFlows() {
   P.forEach((q) => g.append('circle').attr('cx', q[0]).attr('cy', q[1]).attr('r', 3.6).style('fill', q[2].dn >= 0 ? 'var(--pos)' : 'var(--red)').style('stroke', 'var(--panel)').style('stroke-width', 1).style('opacity', q[2].est ? 0.55 : 1).style('pointer-events', 'none'));
   const lp = F.at(-1), lx = x0(lp.lab) + x0.bandwidth() / 2;
   [[lp.dc, colC, lx - bw / 2 - 1], [lp.dd, colD, lx + bw / 2 + 1]].forEach(([v, c, xx], j) => g.append('text').attr('x', xx).attr('y', v >= 0 ? y(v) - 5 : y(v) + 13).attr('text-anchor', j ? 'start' : 'end').style('font-size', '11px').style('font-weight', 700).style('fill', c).style('paint-order', 'stroke').style('stroke', 'var(--panel)').style('stroke-width', 3).text(sg(v, 2)));
-  let lx2 = ml; const legend = [['Tín dụng USD', colC, 'rect'], ['Huy động USD', colD, 'rect'], ['Lượng USD dư thay đổi (HĐ − TD)', 'var(--ink)', 'dot']];
+  let lx2 = ml; const legend = [['Tín dụng USD', colC, 'rect'], ['Huy động USD', colD, 'rect'], ['FX inflow bị chuyển hoá ròng (ΔHĐ − ΔTD)', 'var(--ink)', 'dot']];
   legend.forEach(([n, c, k]) => {
     if (k === 'rect') g.append('rect').attr('x', lx2).attr('y', 6).attr('width', 10).attr('height', 10).attr('rx', 2).style('fill', c);
     else g.append('circle').attr('cx', lx2 + 5).attr('cy', 11).attr('r', 4).style('fill', 'var(--pos)');
@@ -1656,14 +1665,15 @@ function renderFxFlows() {
   const c0 = atOrBefore(cuA, ye), d0 = atOrBefore(duA, ye);
   const ytd = c0 && d0 && ye - c0[0] < 10 * DAY ? [{dc: lastOf(cuA) - c0[1], dd: lastOf(duA) - d0[1], from: c0[0]}] : [];
   const nRecent = mode === 'w' ? 4 : 3, rec = all.slice(-nRecent);
-  const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', lượng USD dư ', el('b', null, sg(d - c, 1)), ' tỷ USD']; };
+  const bit = (lbl, arr) => { const c = sum(arr, (p) => p.dc), d = sum(arr, (p) => p.dd); return [lbl + ': tín dụng USD ', el('b', null, sg(c, 1)), ', huy động USD ', el('b', null, sg(d, 1)), ', FX inflow bị chuyển hoá ròng ', el('b', null, sg(d - c, 1)), ' tỷ USD']; };
   rd.append(...bit(`${nRecent} ${mode === 'w' ? 'tuần' : 'tháng'} gần nhất (${dmy(rec[0].from)} → ${dmy(rec.at(-1).t)})`, rec), '. ');
   if (ytd.length) rd.append(...bit(`Từ đầu năm ${yNow} (${dmy(ytd[0].from)} → ${dmy(cuA.at(-1)[0])})`, ytd), '. ');
   if (ytd.length) {
     const c = ytd[0].dc, d = ytd[0].dd;
     rd.append(el('br'), el('b', null, 'Hàm ý từ đầu năm: '),
       c >= 0 ? `khoảng ${vn(c, 1)} tỷ USD nhu cầu USD đã được đáp ứng bằng vay thay vì mua từ ngân hàng (đỡ tỷ giá hôm nay), đổi lại ${vn(c, 1)} tỷ USD nguồn thu xuất khẩu tương lai sẽ dùng để trả nợ thay vì bán ra. ` : `tín dụng USD giảm ${vn(-c, 1)} tỷ USD, tức nguồn thu USD đã được dùng trả nợ thay vì bán ra. `,
-      d >= 0 ? `Huy động USD tăng ${vn(d, 1)} tỷ USD: lượng USD này được giữ lại trong ngân hàng, không thành inflow.` : `Huy động USD giảm ${vn(-d, 1)} tỷ USD: USD được rút ra, một phần có thể đã bán cho ngân hàng.`);
+      d >= 0 ? `Huy động USD tăng ${vn(d, 1)} tỷ USD: lượng USD này được giữ lại trong ngân hàng, không thành inflow. ` : `Huy động USD giảm ${vn(-d, 1)} tỷ USD: USD được rút ra, một phần có thể đã bán cho ngân hàng. `,
+      d - c >= 0 ? `Ròng: ${vn(d - c, 1)} tỷ USD FX inflow bị chuyển hoá, không hỗ trợ tỷ giá.` : `Ròng: vay USD đã đỡ ${vn(c - d, 1)} tỷ USD cầu ngoại tệ hiện tại, nhưng để lại ${vn(c, 1)} tỷ USD nghĩa vụ trả nợ, tức FX inflow tương lai sẽ bị chuyển hoá khi các khoản vay đáo hạn.`);
   }
   const lastN = all.at(-1);
   rd.append(el('br'), el('b', null, `Kỳ gần nhất (${dShort(lastN.from)} → ${dShort(lastN.t)}): `),
@@ -1671,7 +1681,7 @@ function renderFxFlows() {
     lastN.dc >= 0 ? `tín dụng USD +${vn(lastN.dc, 2)} tỷ USD đỡ cầu USD hiện tại nhưng trừ trước inflow tương lai.` : `tín dụng USD −${vn(-lastN.dc, 2)} tỷ USD: nguồn thu USD dùng để trả nợ thay vì bán ra.`);
   // ---- table (mới nhất trên cùng) ----
   const thead = el('thead'), hr = el('tr');
-  [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'Δ lượng USD dư', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
+  [mode === 'w' ? 'Tuần kết thúc' : 'Tháng', 'Số dư so sánh', 'Tín dụng USD', 'Δ tín dụng', 'Huy động USD', 'Δ huy động', 'FX inflow bị chuyển hoá ròng', 'Ghi chú'].forEach((h) => hr.append(el('th', null, h)));
   thead.append(hr); tbl.append(thead);
   const s2 = (v) => Math.abs(v) < 0.005 ? '0.00' : sg(v, 2);
   const tb = el('tbody'), mx = Math.max(0.5, ...F.map((p) => Math.abs(p.dn)));
@@ -2028,7 +2038,7 @@ function pressureRows() {
     {name: 'Carry VND − USD 1M', note: 'đổi dấu: carry càng thấp càng đỏ', pts: SD.carry('1'), sign: -1, fmt: (v) => sg(v, 2) + ' điểm %'},
     {name: 'VNIBOR ON so với trung vị 20 phiên', note: 'dương = lãi suất qua đêm bị đẩy lên', pts: SD.onExcess(), sign: 1, fmt: (v) => sg(v * 100, 0) + ' bps'},
     {name: 'Chênh lệch vàng VN − thế giới', note: 'quy đổi theo USD tự do; dương = cầu vàng/USD phi chính thức', pts: GD.premPct(), sign: 1, fmt: (v) => sg(v, 1) + '%'},
-    {name: 'LDR USD (tín dụng / huy động USD)', note: 'dương = hệ thống bớt thừa USD; cần ≥ 26 kỳ để tính z-score', pts: MDER.ldr('U'), sign: 1, fmt: (v) => vn(v, 1) + '%'},
+    {name: 'LDR USD (tín dụng / huy động USD)', note: 'dương = tín dụng USD tăng nhanh hơn huy động USD; cần ≥ 26 kỳ để tính z-score', pts: MDER.ldr('U'), sign: 1, fmt: (v) => vn(v, 1) + '%'},
   ];
 }
 function renderPressure() {
@@ -2279,6 +2289,7 @@ document.querySelectorAll('#tenors button').forEach((b) => b.onclick = () => { S
 document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; save(); try { history.replaceState(null, '', '#' + S.tab); } catch (e) {} render(); });
 document.querySelectorAll('#bkW button').forEach((b) => b.onclick = () => { S.bkW = b.dataset.w; save(); render(); });
 document.querySelectorAll('#ffMode button').forEach((b) => b.onclick = () => { S.ffMode = b.dataset.m; save(); renderFxFlows(); });
+document.querySelectorAll('#ffRate button').forEach((b) => b.onclick = () => { S.usdRate = b.dataset.r; save(); render(); });
 document.getElementById('hmSel').onchange = (e) => { S.hm = e.target.value; save(); render(); };
 document.getElementById('srcIn').onchange = (e) => { S.source = e.target.value; save(); };
 const fromHash = location.hash.slice(1); if (['tong-quan', 'ap-luc', 'swap-ndf', 'tin-dung', 'vang', 'ro-tien-te'].includes(fromHash)) S.tab = fromHash;
