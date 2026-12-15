@@ -60,6 +60,7 @@ button,select,input{font:inherit;color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .scroll table th:first-child,.scroll table td:first-child{position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--line)}
 .scroll table tr.fxsep td:first-child{position:static;box-shadow:none}
+.scroll table tr.sub td:first-child{box-shadow:none}
 table.ff{border-collapse:collapse;width:100%;min-width:760px;font-variant-numeric:tabular-nums;font-size:12.5px}
 .ff th{color:var(--ink);padding:6px 8px;border-bottom:2px solid var(--red);text-align:right;white-space:nowrap;font-weight:700}
 .ff th:first-child,.ff td:first-child{text-align:left}
@@ -153,6 +154,19 @@ table.bkt{border-collapse:separate;border-spacing:2px;width:100%;min-width:640px
 .bkt td{text-align:center;padding:7px 4px;color:var(--cellInk);border-radius:2px}
 .bkt td.na{color:var(--muted)} .bkt td.tag{text-align:left;color:var(--muted);font-size:12px;white-space:nowrap}
 .bkt tr.sub td{color:var(--muted);font-size:12px;text-align:left;padding-top:10px;font-weight:700}
+.bkt tr.sub.tg td{cursor:pointer;user-select:none;color:var(--ink)}
+.bkt tr.sub.tg td:hover{color:var(--red)}
+.bkt tr.sub.tg .cv{display:inline-block;width:14px;color:var(--red)}
+.bkt tr.sub.tg .cnt{font-weight:400;color:var(--muted);margin-left:6px}
+details.bkd{border-top:1px solid var(--line);padding-top:10px}
+details.bkd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;color:var(--ink);font-size:14px}
+details.bkd>summary::-webkit-details-marker{display:none}
+details.bkd>summary .cv{color:var(--red);transition:transform .15s;display:inline-block}
+details.bkd[open]>summary .cv{transform:rotate(90deg)}
+details.bkd>summary .hint{font-weight:400;font-size:12px;color:var(--muted)}
+details.bkd>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+details.bkd>.inner{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){details.bkd>summary .cv{transition:none}}
 .bkt tr.tot td.l{color:var(--red)}
 table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
 .bkw td{padding:3px 12px 3px 0;border-bottom:1px solid var(--line)} .bkw td:last-child{text-align:right}
@@ -380,9 +394,12 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
         <div><div class="ctitle" id="bk-a2t">Đồng tiền nào kéo rổ Broad</div><p class="unit">Đóng góp vào % thay đổi của rổ = tỷ trọng × % thay đổi, điểm %. 10 đồng đóng góp lớn nhất</p><div class="chart" id="bk-a2"></div></div>
       </div>
       <p class="read" id="bkReadA"></p>
-      <div class="ctitle">USD so với từng đồng tiền, %</div>
-      <p class="unit">Dương = USD tăng giá so với đồng tiền đó. Cột cuối là tỷ trọng trong rổ Broad của Fed</p>
-      <div class="scroll"><table class="bkt" id="bkTA"></table></div>
+      <details class="bkd" id="bkdA"><summary><span class="cv">▸</span>USD so với từng đồng tiền, %<span class="hint" id="bkdAh">bấm để mở bảng chi tiết</span></summary>
+        <div class="inner">
+          <p class="unit">Dương = USD tăng giá so với đồng tiền đó. Cột cuối là tỷ trọng trong rổ Broad của Fed. Bấm vào tên nhóm để thu gọn hoặc mở rộng từng nhóm</p>
+          <div class="scroll"><table class="bkt" id="bkTA"></table></div>
+        </div>
+      </details>
     </section>
     <section class="panel">
       <h2 class="rh">2. VND với rổ tham chiếu của NHNN (xấp xỉ)<div class="rule"></div></h2>
@@ -414,8 +431,9 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
         <div><div class="ctitle">Giá trị VND: rổ đối thủ, rổ NHNN và USD</div><div class="chart" id="bk-c2"></div></div>
       </div>
       <p class="read" id="bkReadC"></p>
-      <div class="ctitle">VND so với từng đối thủ theo kỳ, %</div>
-      <div class="scroll"><table class="bkt" id="bkTC"></table></div>
+      <details class="bkd" id="bkdC"><summary><span class="cv">▸</span>VND so với từng đối thủ theo kỳ, %<span class="hint" id="bkdCh">bấm để mở bảng chi tiết</span></summary>
+        <div class="inner"><div class="scroll"><table class="bkt" id="bkTC"></table></div></div>
+      </details>
     </section>
     <p class="unit">Nguồn: Reuters/LSEG (giá đóng cửa BID). Tỷ trọng rổ Broad: Fed H.10 total trade weights 2026. Rổ NHNN: QĐ 2730/QĐ-NHNN (không công bố thành phần, tỷ trọng) và báo chí năm 2016; tỷ trọng thương mại tạm tính theo kim ngạch xuất nhập khẩu của Việt Nam với từng đối tác.</p>
   </section>
@@ -1952,13 +1970,23 @@ function renderBasket() {
   else rA.append('DXY cao hơn rổ Broad: biến động của USD tập trung ở nhóm G10 (EUR, JPY chiếm 71% DXY), với nhóm EM/châu Á USD biến động ít hơn. Nhìn DXY sẽ phóng đại áp lực lên VND. ');
   if (contrib[0]) rA.append('Đồng đóng góp lớn nhất là ', el('b', null, contrib[0].c), ` (${sg(contrib[0].v, 2)} điểm %).`);
   const listA = ['EUR', 'JPY', 'GBP', 'CAD', 'SEK', 'CHF', '|', 'CNY', 'MXN', 'KRW', 'INR', 'TWD', 'SGD', 'BRL', 'MYR', 'AUD', 'THB', 'HKD', 'IDR', 'PHP', 'BDT', 'VND'];
-  let h = '<tr><th class="l">Đồng tiền</th>' + PER.map((p) => '<th>' + p[0] + '</th>').join('') + '<th>Tỷ trọng Broad</th></tr><tr class="sub"><td colspan="8">Trong DXY</td></tr>';
+  const grpOpen = S.bkGrp || {dxy: true, ndxy: true};
+  const nIn = listA.slice(0, listA.indexOf('|')).filter((c) => Sx[c]).length, nOut = listA.slice(listA.indexOf('|') + 1).filter((c) => Sx[c] || c === 'VND').length;
+  const gRow = (g, name, n) => `<tr class="sub tg" data-grp="${g}" tabindex="0" role="button" aria-expanded="${grpOpen[g] !== false}"><td colspan="8"><span class="cv">${grpOpen[g] !== false ? '▾' : '▸'}</span>${name}<span class="cnt">${n} đồng</span></td></tr>`;
+  let h = '<tr><th class="l">Đồng tiền</th>' + PER.map((p) => '<th>' + p[0] + '</th>').join('') + '<th>Tỷ trọng Broad</th></tr>' + gRow('dxy', 'Trong DXY', nIn);
+  let grp = 'dxy';
   for (const c of listA) {
-    if (c === '|') { h += '<tr class="sub"><td colspan="8">Ngoài DXY</td></tr>'; continue; }
+    if (c === '|') { grp = 'ndxy'; h += gRow('ndxy', 'Ngoài DXY', nOut); continue; }
     if (!Sx[c]) continue;
-    h += `<tr><td class="l">${c}<small>${BK_NAME[c]}</small></td>` + PER.map(([, a]) => { const x = chg(usdPer, c, a, L); return `<td class="${x == null ? 'na' : ''}" style="${heat(x)}">${pf(x)}</td>`; }).join('') + `<td>${BK_FED[c] ? vn(BK_FED[c], 1) + '%' : '—'}</td></tr>`;
+    h += `<tr data-in="${grp}"${grpOpen[grp] === false ? ' hidden' : ''}><td class="l">${c}<small>${BK_NAME[c]}</small></td>` + PER.map(([, a]) => { const x = chg(usdPer, c, a, L); return `<td class="${x == null ? 'na' : ''}" style="${heat(x)}">${pf(x)}</td>`; }).join('') + `<td>${BK_FED[c] ? vn(BK_FED[c], 1) + '%' : '—'}</td></tr>`;
   }
   document.getElementById('bkTA').innerHTML = h;
+  document.querySelectorAll('#bkTA tr.tg').forEach((tr) => {
+    const flip = () => { const g = tr.dataset.grp; S.bkGrp = {...(S.bkGrp || {dxy: true, ndxy: true}), [g]: (S.bkGrp || {})[g] === false}; save(); renderBasket(); };
+    tr.onclick = flip; tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
+  });
+  const usdUp = listA.filter((c) => c !== '|' && Sx[c] && c !== 'VND').map((c) => chg(usdPer, c, PER[3][1], L)).filter((x) => x != null);
+  document.getElementById('bkdAh').textContent = `YTD: USD tăng so với ${usdUp.filter((x) => x > 0).length}/${usdUp.length} đồng · bấm để ${document.getElementById('bkdA').open ? 'thu gọn' : 'mở bảng chi tiết'}`;
 
   // ---- 2. Rổ NHNN ----
   const W = BK_SBV[WS], neer = geo(W, perVND, b);
@@ -2005,6 +2033,8 @@ function renderBasket() {
   for (const d of cc) h += `<tr><td class="l">${d.c}<small>${BK_NAME[d.c]}</small></td><td class="tag">${d.t}</td>` + PER.map(([, a]) => { const x = chg(perVND, d.c, a, L); return `<td class="${x == null ? 'na' : ''}" style="${heat(x)}">${pf(x)}</td>`; }).join('') + '</tr>';
   h += '<tr class="tot"><td class="l">Rổ đối thủ<small>tỷ trọng bằng nhau</small></td><td class="tag"></td>' + PER.map(([, a]) => { const g = geo(compW, perVND, a).last - 100; return `<td style="${heat(g)};font-weight:700">${pf(g)}</td>`; }).join('') + '</tr>';
   document.getElementById('bkTC').innerHTML = h;
+  const vUp = cc.map((d) => chg(perVND, d.c, PER[3][1], L)).filter((x) => x != null);
+  document.getElementById('bkdCh').textContent = `YTD: VND tăng giá so với ${vUp.filter((x) => x > 0).length}/${vUp.length} đồng · bấm để ${document.getElementById('bkdC').open ? 'thu gọn' : 'mở bảng chi tiết'}`;
 
   // tóm tắt
   const tk = document.getElementById('bkTake'); tk.replaceChildren();
@@ -2288,6 +2318,8 @@ document.querySelectorAll('#periods button').forEach((b) => b.onclick = () => { 
 document.querySelectorAll('#tenors button').forEach((b) => b.onclick = () => { S.tenor = +b.dataset.t; save(); render(); });
 document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; save(); try { history.replaceState(null, '', '#' + S.tab); } catch (e) {} render(); });
 document.querySelectorAll('#bkW button').forEach((b) => b.onclick = () => { S.bkW = b.dataset.w; save(); render(); });
+['bkdA', 'bkdC'].forEach((id) => { const d = document.getElementById(id); if (!d) return; d.open = !!(S.bkOpen || {})[id];
+  d.addEventListener('toggle', () => { S.bkOpen = {...(S.bkOpen || {}), [id]: d.open}; save(); const h = document.getElementById(id + 'h'); if (h) h.textContent = h.textContent.replace(/bấm để .*$/, d.open ? 'bấm để thu gọn' : 'bấm để mở bảng chi tiết'); }); });
 document.querySelectorAll('#ffMode button').forEach((b) => b.onclick = () => { S.ffMode = b.dataset.m; save(); renderFxFlows(); });
 document.querySelectorAll('#ffRate button').forEach((b) => b.onclick = () => { S.usdRate = b.dataset.r; save(); render(); });
 document.getElementById('hmSel').onchange = (e) => { S.hm = e.target.value; save(); render(); };
