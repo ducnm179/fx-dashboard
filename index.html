@@ -1259,7 +1259,9 @@ function renderHeat(vis) {
   for (const k of keys) { mon.set(k, chg(me.get(k), prev)); prev = me.get(k); }
   const years = Array.from(new Set(keys.map((k) => Math.floor(k / 100)))).sort((a, b) => b - a);
   const sat = rate ? 50 : pts ? Math.max(20, d3.quantile(Array.from(mon.values()).map(Math.abs).sort(d3.ascending), 0.9) || 50) : 2;
-  const color = (v, scale = 1) => { const t = Math.min(Math.abs(v) / (sat * scale), 1); return `rgba(${v < 0 ? css('--heatNeg') : css('--heatPos')},${(0.08 + 0.85 * t).toFixed(3)})`; };
+  // chuỗi USD/VND: tỷ giá tăng = VND mất giá -> đỏ; tỷ giá giảm = VND lên giá -> xanh
+  const vnd = s.role === 'lnh' || s.role === 'free' || s.role === 'central';
+  const color = (v, scale = 1) => { const t = Math.min(Math.abs(v) / (sat * scale), 1); const up = vnd ? v < 0 : v >= 0; return `rgba(${up ? css('--heatPos') : css('--heatNeg')},${(0.08 + 0.85 * t).toFixed(3)})`; };
   const ink = (v, scale = 1) => Math.abs(v) >= sat * scale * 0.65 ? '#fff' : 'var(--cellInk)';
   const thead = el('thead'), hr = el('tr'); hr.append(el('th'));
   for (let m = 1; m <= 12; m++) hr.append(el('th', null, 'T' + m));
@@ -1286,7 +1288,6 @@ function renderHeat(vis) {
   tbl.append(tbody);
   const c = document.getElementById('lg').getContext('2d');
   for (let i = 0; i < 160; i++) { c.fillStyle = color((i / 159) * 2 * sat - sat); c.fillRect(i, 0, 1, 10); }
-  const vnd = s.role === 'lnh' || s.role === 'free' || s.role === 'central';
   document.getElementById('lgL').textContent = vnd ? 'VND lên giá' : 'Giảm';
   document.getElementById('lgR').textContent = vnd ? 'VND mất giá' : 'Tăng';
   document.getElementById('lgNote').textContent = `· thang màu bão hoà tại ±${vn(sat, 0)}${rate ? ' bps' : pts ? ' đồng' : '%'}`;
