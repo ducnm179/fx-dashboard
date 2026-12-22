@@ -275,10 +275,10 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
 
     <section class="panel">
       <h2 class="rh">Bản đồ hiện trạng theo tuần<div class="rule"></div></h2>
-      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Xanh lá: đang lệch về phía căng hơn bình thường; đỏ: dịu hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất. Hai dòng trên cùng là USD/VND liên ngân hàng phiên cuối tuần và mức thay đổi trong tuần (đồng), để đối chiếu với các chỉ báo; rê chuột lên chấm để xem giá từng tuần</p>
+      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Mỗi chỉ báo đã được đổi dấu khi cần để cùng một chiều: xanh là đang hỗ trợ VND lên giá hơn bình thường, đỏ là đang tạo áp lực làm VND mất giá hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất. Hai dòng trên cùng là USD/VND liên ngân hàng phiên cuối tuần và mức thay đổi trong tuần (đồng), để đối chiếu với các chỉ báo; rê chuột lên chấm để xem giá từng tuần</p>
       <p class="read" id="pbRead"></p>
       <div class="scroll"><table class="pb" id="pb"></table></div>
-      <div class="legend"><span>Dịu hơn bình thường</span><canvas id="lg2" width="160" height="10"></canvas><span>Căng hơn bình thường</span><span>· thang màu bão hoà tại ±2.5σ</span></div>
+      <div class="legend"><span>Hỗ trợ VND lên giá</span><canvas id="lg2" width="160" height="10"></canvas><span>Áp lực VND mất giá</span><span>· thang màu bão hoà tại ±2.5σ</span></div>
     </section>
 
     <section class="panel">
@@ -2067,9 +2067,9 @@ function pressureRows() {
     {name: 'Spread swap gap NDF − onshore 3M', note: 'dương = nước ngoài lo mất giá hơn', pts: DER.gap(3), sign: 1, fmt: (v) => sg(v, 2) + ' điểm %'},
     {name: 'Số phiên sát trần (20 phiên)', note: 'dư địa tới trần dưới 0.3%', pts: SD.ceilCount(), sign: 1, fmt: (v) => vn(v, 0) + ' phiên'},
     {name: 'Carry VND − USD 1M', note: 'đổi dấu: carry càng thấp càng đỏ', pts: SD.carry('1'), sign: -1, fmt: (v) => sg(v, 2) + ' điểm %'},
-    {name: 'VNIBOR ON so với trung vị 20 phiên', note: 'dương = lãi suất qua đêm bị đẩy lên', pts: SD.onExcess(), sign: 1, fmt: (v) => sg(v * 100, 0) + ' bps'},
+    {name: 'VNIBOR ON so với trung vị 20 phiên', note: 'đổi dấu: lãi suất qua đêm bị đẩy lên (tăng chi phí giữ USD) là xanh', pts: SD.onExcess(), sign: -1, fmt: (v) => sg(v * 100, 0) + ' bps'},
     {name: 'Chênh lệch vàng VN − thế giới', note: 'quy đổi theo USD tự do; dương = cầu vàng/USD phi chính thức', pts: GD.premPct(), sign: 1, fmt: (v) => sg(v, 1) + '%'},
-    {name: 'LDR USD (tín dụng / huy động USD)', note: 'dương = tín dụng USD tăng nhanh hơn huy động USD; cần ≥ 26 kỳ để tính z-score', pts: MDER.ldr('U'), sign: 1, fmt: (v) => vn(v, 1) + '%'},
+    {name: 'LDR USD (tín dụng / huy động USD)', note: 'đổi dấu: tín dụng USD tăng nhanh hơn huy động (vay thay mua, đỡ tỷ giá ngắn hạn) là xanh; cần ≥ 26 kỳ để tính z-score', pts: MDER.ldr('U'), sign: -1, fmt: (v) => vn(v, 1) + '%'},
   ];
 }
 function renderPressure() {
@@ -2079,7 +2079,8 @@ function renderPressure() {
   const NW = Math.max(8, Math.min(26, Math.floor((document.getElementById('pb').parentElement.clientWidth - 320) / 34)));
   const weeks = allW.slice(-NW);
   const tbl = document.getElementById('pb'); tbl.replaceChildren();
-  const color = (z) => { const t = Math.min(Math.abs(z) / 2.5, 1); return `rgba(${z < 0 ? css('--heatNeg') : css('--heatPos')},${(0.06 + 0.86 * t).toFixed(3)})`; };
+  // z dương = tạo áp lực làm VND mất giá -> đỏ; z âm = hỗ trợ VND -> xanh
+  const color = (z) => { const t = Math.min(Math.abs(z) / 2.5, 1); return `rgba(${z > 0 ? css('--heatNeg') : css('--heatPos')},${(0.06 + 0.86 * t).toFixed(3)})`; };
   const ink = (z) => Math.abs(z) >= 1.6 ? '#fff' : 'var(--cellInk)';
   const thead = el('thead'), hr = el('tr'); hr.append(el('th', 'y', 'Tuần kết thúc'));
   weeks.forEach((w) => { const t = (w * 7 - 3 + 4) * DAY; const d = new Date(t); hr.append(el('th', null, `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`)); });
@@ -2103,12 +2104,12 @@ function renderPressure() {
     const trC = el('tr'), thC = el('th', 'y', 'USD/VND liên ngân hàng'); thC.append(el('small', null, 'giá đóng cửa phiên cuối tuần')); trC.append(thC);
     const cell = el('td', 'fxc'); cell.colSpan = weeks.length; trC.append(cell);
     trC.append(el('td', 'val', close.at(-1) ? vn(close.at(-1)[1], 0) : '—'));
-    const trD = el('tr'), thD = el('th', 'y', 'Thay đổi trong tuần'); thD.append(el('small', null, 'đồng; dương = USD tăng giá')); trD.append(thD);
+    const trD = el('tr'), thD = el('th', 'y', 'Thay đổi trong tuần'); thD.append(el('small', null, 'đồng; đỏ = USD tăng giá, VND mất giá')); trD.append(thD);
     const mx = Math.max(1, ...chg.filter((v) => v != null).map(Math.abs));
     chg.forEach((v, i) => {
       if (v == null) { trD.append(el('td', 'na', '·')); return; }
       const td = el('td', i === chg.length - 1 ? 'last' : '', sg(v, 0)), a = Math.abs(v) / mx;
-      td.style.background = `rgba(${css(v < 0 ? '--heatNeg' : '--heatPos')},${(0.08 + 0.8 * a).toFixed(3)})`; td.style.color = a > 0.65 ? '#fff' : 'var(--cellInk)';
+      td.style.background = `rgba(${css(v > 0 ? '--heatNeg' : '--heatPos')},${(0.08 + 0.8 * a).toFixed(3)})`; td.style.color = a > 0.65 ? '#fff' : 'var(--cellInk)';
       trD.append(td);
     });
     trD.append(el('td', 'val', chg.at(-1) != null ? sg(chg.at(-1), 0) + ' đ' : '—'));
@@ -2139,9 +2140,9 @@ function renderPressure() {
   const hot = cur.filter((x) => x.z >= 1).sort((a, b) => b.z - a.z), cool = cur.filter((x) => x.z <= -1).sort((a, b) => a.z - b.z);
   if (cur.length) {
     read.append('Tuần gần nhất: ');
-    read.append(hot.length ? el('b', null, 'căng hơn bình thường: ' + hot.map((x) => `${x.r.name} (${sg(x.z, 1)}σ)`).join(', ')) : 'không chỉ báo nào căng hơn bình thường quá 1σ');
+    read.append(hot.length ? el('b', null, 'áp lực làm VND mất giá: ' + hot.map((x) => `${x.r.name} (${sg(x.z, 1)}σ)`).join(', ')) : 'không chỉ báo nào tạo áp lực mất giá quá 1σ');
     read.append('; ');
-    read.append(cool.length ? 'dịu hơn bình thường: ' + cool.map((x) => `${x.r.name} (${sg(x.z, 1)}σ)`).join(', ') : 'không chỉ báo nào dịu hơn bình thường quá 1σ');
+    read.append(cool.length ? 'hỗ trợ VND: ' + cool.map((x) => `${x.r.name} (${sg(x.z, 1)}σ)`).join(', ') : 'không chỉ báo nào hỗ trợ VND quá 1σ');
     read.append('.');
   }
   // band chart
