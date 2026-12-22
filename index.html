@@ -10,17 +10,17 @@
 :root{
   --bg:#ffffff;--panel:#F7F7F7;--ink:#061822;--body:#262626;--muted:#767676;--line:#E1E4E8;
   --red:#ED1C24;--navy:#364D6D;--navyL:#7B93B0;--s3:#A9B6C6;--s4:#C9A9AB;--s5:#8C8C8C;--s6:#B9161C;
-  --heatNeg:237,28,36;--heatPos:27,122,62;--pos:#1B7A3E;--cellInk:#061822;--ok:#2E7D4F;--warn:#B26B00;
+  --heatNeg:237,28,36;--heatPos:23,105,170;--pos:#1769AA;--cellInk:#061822;--ok:#2E7D4F;--warn:#B26B00;
   --font:Arial,"Helvetica Neue",Helvetica,sans-serif;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0E141B;--panel:#17202A;--ink:#EEF1F4;--body:#D5DAE0;--muted:#98A2AE;--line:#2A3542;
   --red:#FF3B42;--navy:#8FA9CC;--navyL:#5B7596;--s3:#4A5A6E;--s4:#8A6266;--s5:#6E747C;--s6:#FF8A8F;
-  --heatNeg:255,59,66;--heatPos:76,194,126;--pos:#4CC27E;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}}
+  --heatNeg:255,59,66;--heatPos:79,163,224;--pos:#4FA3E0;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0E141B;--panel:#17202A;--ink:#EEF1F4;--body:#D5DAE0;--muted:#98A2AE;--line:#2A3542;
   --red:#FF3B42;--navy:#8FA9CC;--navyL:#5B7596;--s3:#4A5A6E;--s4:#8A6266;--s5:#6E747C;--s6:#FF8A8F;
-  --heatNeg:255,59,66;--heatPos:76,194,126;--pos:#4CC27E;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}
+  --heatNeg:255,59,66;--heatPos:79,163,224;--pos:#4FA3E0;--cellInk:#EEF1F4;--ok:#5FC28A;--warn:#E3A33B;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--body);font-family:var(--font);font-size:14px}
@@ -427,7 +427,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="unit">Dương = VND tăng giá so với đồng tiền đối thủ, tức hàng Việt Nam đắt lên tương đối. Rổ đối thủ dùng tỷ trọng bằng nhau cho 10 đồng</p>
       <section class="tiles" id="bkTilesC"></section>
       <div class="grid2">
-        <div><div class="ctitle" id="bk-c1t">VND so với từng đồng tiền đối thủ</div><p class="unit">Xanh lá = VND tăng giá (bất lợi cho xuất khẩu), đỏ = VND mất giá</p><div class="chart" id="bk-c1"></div></div>
+        <div><div class="ctitle" id="bk-c1t">VND so với từng đồng tiền đối thủ</div><p class="unit">Xanh = VND tăng giá (bất lợi cho xuất khẩu), đỏ = VND mất giá</p><div class="chart" id="bk-c1"></div></div>
         <div><div class="ctitle">Giá trị VND: rổ đối thủ, rổ NHNN và USD</div><div class="chart" id="bk-c2"></div></div>
       </div>
       <p class="read" id="bkReadC"></p>
@@ -498,7 +498,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
       <p class="read" id="cvRead"></p>
       <div class="grid2">
         <div><div class="ctitle">1. Tác động ròng lên FX inflow, luỹ kế, và tỷ giá</div><p class="unit">Cột: cộng dồn (Δ tín dụng USD − Δ huy động USD) từ đầu kỳ dữ liệu, tỷ USD (trục trái); cột tăng là vay USD đang thay thế mua ngoại tệ nhiều hơn phần USD bị giữ lại, cột giảm là FX inflow bị thiếu hụt. Đường: USD/VND liên ngân hàng (trục phải)</p><div class="chart" id="cv1"></div></div>
-        <div><div class="ctitle" id="cv2t">2. Tác động lên FX inflow từ đầu năm: đến từ đâu</div><p class="unit">Tỷ USD. Đỏ (âm): huy động USD tăng, USD bị giữ lại thay vì bán ra, FX inflow bị thiếu hụt. Xanh lá (dương): tín dụng USD tăng, cầu USD được đáp ứng bằng vay, đỡ tỷ giá hôm nay nhưng tạo nghĩa vụ trả nợ bằng FX inflow tương lai. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
+        <div><div class="ctitle" id="cv2t">2. Tác động lên FX inflow từ đầu năm: đến từ đâu</div><p class="unit">Tỷ USD. Đỏ (âm): huy động USD tăng, USD bị giữ lại thay vì bán ra, FX inflow bị thiếu hụt. Xanh (dương): tín dụng USD tăng, cầu USD được đáp ứng bằng vay, đỡ tỷ giá hôm nay nhưng tạo nghĩa vụ trả nợ bằng FX inflow tương lai. "Huy động khác" = huy động USD tổng − TCKT − dân cư</p><div class="chart" id="cv2"></div></div>
         <div><div class="ctitle">3. Tỷ trọng USD trong tín dụng tăng thêm</div><p class="unit">Cột: (tín dụng USD tăng thêm) / (tín dụng tổng tăng thêm) từ đầu năm, %. Đường: tỷ trọng USD trong dư nợ, %</p><div class="chart" id="cv3"></div></div>
         <div><div class="ctitle">4. Đô la hoá tín dụng so với huy động</div><p class="unit">%: USD (quy đổi) / tổng. Hai đường càng xa nhau thì huy động USD càng lớn hơn tín dụng USD</p><div class="chart" id="cv4"></div></div>
       </div>
