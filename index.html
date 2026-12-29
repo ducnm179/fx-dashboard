@@ -115,6 +115,8 @@ table.pb{border-collapse:separate;border-spacing:2px;width:100%;min-width:820px;
 .pb td.val{text-align:right;padding-right:8px;color:var(--ink);font-weight:700;white-space:nowrap}
 .pb tr.comp th.y{color:var(--red)}
 .pb td.fxc{padding:0;background:transparent}
+.pb tr.grp th{color:var(--red);font-size:12px;letter-spacing:.02em;text-transform:uppercase;padding-top:12px}
+.pb tr.grp td{background:transparent}
 .pb td.fxc svg{display:block;overflow:visible}
 .pb tr.fxsep td{padding:0;height:8px;border-bottom:1px solid var(--line)}
 .hmbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
@@ -275,7 +277,7 @@ table.bkw{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular
 
     <section class="panel">
       <h2 class="rh">Bản đồ hiện trạng theo tuần<div class="rule"></div></h2>
-      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Mỗi chỉ báo đã được đổi dấu khi cần để cùng một chiều: xanh là đang hỗ trợ VND lên giá hơn bình thường, đỏ là đang tạo áp lực làm VND mất giá hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất. Hai dòng trên cùng là USD/VND liên ngân hàng phiên cuối tuần và mức thay đổi trong tuần (đồng), để đối chiếu với các chỉ báo; rê chuột lên chấm để xem giá từng tuần</p>
+      <p class="unit">Mỗi ô là z-score 52 tuần của chỉ báo tại phiên cuối tuần. Nhóm yếu tố toàn cầu dùng % thay đổi 4 tuần (đà mạnh lên của USD) thay vì mức giá. Mỗi chỉ báo đã được đổi dấu khi cần để cùng một chiều: xanh là đang hỗ trợ VND lên giá hơn bình thường, đỏ là đang tạo áp lực làm VND mất giá hơn bình thường. Bảng mô tả hiện trạng từng chỉ báo, không cộng gộp và không phải dự báo: kiểm định cho thấy chỉ số tổng hợp không báo trước được tỷ giá, nên đã bỏ. Cột cuối là giá trị thực tuần gần nhất. Hai dòng trên cùng là USD/VND liên ngân hàng phiên cuối tuần và mức thay đổi trong tuần (đồng), để đối chiếu với các chỉ báo; rê chuột lên chấm để xem giá từng tuần</p>
       <p class="read" id="pbRead"></p>
       <div class="scroll"><table class="pb" id="pb"></table></div>
       <div class="legend"><span>Hỗ trợ VND lên giá</span><canvas id="lg2" width="160" height="10"></canvas><span>Áp lực VND mất giá</span><span>· thang màu bão hoà tại ±2.5σ</span></div>
@@ -2059,9 +2061,22 @@ function bkBars(host, items, opt) {
 }
 
 // ---------- render: pressure ----------
+// % thay đổi so với N ngày trước (đà tăng/giảm)
+function chgN(pts, days = 28) { const o = []; for (const p of pts) { const q = atOrBefore(pts, p[0] - days * DAY); if (q && q[0] > p[0] - (days + 10) * DAY) o.push([p[0], (p[1] / q[1] - 1) * 100]); } return o; }
+// chỉ số rổ Broad tự tính (tỷ trọng Fed), không gồm VND, dùng chung dữ liệu tab Rổ tiền tệ
+function usdBroadPts() {
+  if (!C.bk) C.bk = bkData() || 'none';
+  const B = C.bk; if (B === 'none') return [];
+  const ks = Object.keys(BK_FED).filter((c) => c !== 'VND' && B.s[c]); if (!ks.length) return [];
+  const tot = d3.sum(ks, (k) => BK_FED[k]), w = Object.fromEntries(ks.map((k) => [k, BK_FED[k] / tot]));
+  const okAt = (i) => ks.every((k) => B.s[k][i] != null);
+  let b = 0; while (b <= B.L && !okAt(b)) b++;
+  const out = []; for (let i = b; i <= B.L; i++) { if (!okAt(i)) continue; let t = 0; for (const k of ks) t += w[k] * Math.log(B.s[k][i] / B.s[k][b]); out.push([B.dates[i], 100 * Math.exp(t)]); }
+  return out;
+}
 function pressureRows() {
   return [
-    {name: 'Khoảng cách tới trần biên độ', note: 'đổi dấu: càng gần trần càng đỏ', pts: DER.head(), sign: -1, fmt: (v) => vn(v, 2) + '%'},
+    {grp: 'Yếu tố trong nước', name: 'Khoảng cách tới trần biên độ', note: 'đổi dấu: càng gần trần càng đỏ', pts: DER.head(), sign: -1, fmt: (v) => vn(v, 2) + '%'},
     {name: 'Chênh lệch giá tự do − LNH', note: 'dương = USD ngoài hệ thống đắt hơn', pts: DER.freePct(), sign: 1, fmt: (v) => sg(v, 2) + '%'},
     {name: 'Basis swap 1M', note: 'dương = thiếu USD trong nước', pts: DER.basis(1), sign: 1, fmt: (v) => sg(v, 2) + ' điểm %'},
     {name: 'Spread swap gap NDF − onshore 3M', note: 'dương = nước ngoài lo mất giá hơn', pts: DER.gap(3), sign: 1, fmt: (v) => sg(v, 2) + ' điểm %'},
@@ -2070,6 +2085,9 @@ function pressureRows() {
     {name: 'VNIBOR ON so với trung vị 20 phiên', note: 'đổi dấu: lãi suất qua đêm bị đẩy lên (tăng chi phí giữ USD) là xanh', pts: SD.onExcess(), sign: -1, fmt: (v) => sg(v * 100, 0) + ' bps'},
     {name: 'Chênh lệch vàng VN − thế giới', note: 'quy đổi theo USD tự do; dương = cầu vàng/USD phi chính thức', pts: GD.premPct(), sign: 1, fmt: (v) => sg(v, 1) + '%'},
     {name: 'LDR USD (tín dụng / huy động USD)', note: 'đổi dấu: tín dụng USD tăng nhanh hơn huy động (vay thay mua, đỡ tỷ giá ngắn hạn) là xanh; cần ≥ 26 kỳ để tính z-score', pts: MDER.ldr('U'), sign: -1, fmt: (v) => vn(v, 1) + '%'},
+    {grp: 'Yếu tố toàn cầu: sức mạnh đồng USD', name: 'Rổ Broad (Fed), thay đổi 4 tuần', note: 'USD so với 19 đồng tiền đối tác thương mại của Mỹ (không tính VND); dương = USD mạnh lên', pts: chgN(usdBroadPts()), sign: 1, fmt: (v) => sg(v, 2) + '%'},
+    {name: 'DXY, thay đổi 4 tuần', note: 'USD so với 6 đồng G10, EUR chiếm 58%; dương = USD mạnh lên', pts: chgN(R('dxy')?.pts || []), sign: 1, fmt: (v) => sg(v, 2) + '%'},
+    {name: 'USD/CNY, thay đổi 4 tuần', note: 'dương = CNY mất giá; Trung Quốc vừa là đối thủ xuất khẩu vừa là nguồn nhập khẩu chính', pts: chgN(R('c_CNY')?.pts || []), sign: 1, fmt: (v) => sg(v, 2) + '%'},
   ];
 }
 function renderPressure() {
@@ -2091,7 +2109,7 @@ function renderPressure() {
     cells.forEach((z, i) => { if (z == null) { tr.append(el('td', 'na', '·')); return; } const td = el('td', i === cells.length - 1 ? 'last' : '', sg(z, 1)); td.style.background = color(z); td.style.color = ink(z); tr.append(td); });
     tr.append(el('td', 'val', val)); tbody.append(tr);
   };
-  rows.forEach((r, i) => { const last = r.pts.at(-1); addRow(r.name, r.note, weeks.map((w) => zs[i].get(w)?.z ?? null), last ? r.fmt(last[1]) : 'chưa có'); });
+  rows.forEach((r, i) => { if (r.grp) { const g = el('tr', 'grp'); g.append(el('th', 'y', r.grp)); const td = el('td'); td.colSpan = weeks.length + 1; g.append(td); tbody.append(g); } const last = r.pts.at(-1); addRow(r.name, r.note, weeks.map((w) => zs[i].get(w)?.z ?? null), last ? r.fmt(last[1]) : 'chưa có'); });
   tbl.append(tbody);
   // USD/VND theo tuần, thẳng hàng với các cột z-score
   const Lw = R('lnh');
